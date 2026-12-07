@@ -1,0 +1,21 @@
+[Unit]
+Description=AR0234 direct V4L2 DMA-buf to MPP H264 TCP preview
+After=network.target ar0234-color.service ar0234-readback.service
+Wants=ar0234-color.service ar0234-readback.service
+Conflicts=ar0234-preview.service
+OnFailure=ar0234-mpp-fallback.service
+ConditionPathExists=/dev/video11
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ar0234
+ExecStart=/opt/ar0234/mpp_zero_copy -d /dev/video11 -H 169.254.27.40 -p 5100
+KillSignal=SIGINT
+KillMode=control-group
+TimeoutStopSec=8
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

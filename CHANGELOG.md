@@ -1,5 +1,13 @@
 # 修改记录
 
+## 2026-12-07 — MPP DMA-buf单路预览
+
+- 新增单路V4L2 DMA-buf直导MPP的H.264编码路径，不在CPU侧访问NV12原始帧。
+- 新增基于采集时间戳的MPEG-TS PTS/PCR封装和有界TCP发送队列。
+- 新增systemd服务、GStreamer回退脚本、MPEG-TS协议校验工具和机器可读结果摘要。
+- 实测60.108fps、CPU平均17.35%、ffplay队列平均0.553KB；保留峰值超限和四路线性估算边界。
+- 启动ERR2和色卡校准仍未解决；未修改V4L2缓冲、MPP导入、驱动或设备树逻辑。
+
 ## 2026-12-07 — GitHub工程归档
 
 - 按组织参考仓库拆分driver/device-tree/config/runtime/iq/docs/validation。

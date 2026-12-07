@@ -1,0 +1,38 @@
+{
+  "platform": "RK3576 / AR0234",
+  "mode": "1920x1080@60 single-camera MPP DMA-buf",
+  "gstreamer_baseline": {
+    "cpu_percent": 121.5,
+    "ffplay_queue_mean_kb": 133.0
+  },
+  "mpp_mpegts": {
+    "fps": 60.108,
+    "cpu_percent_mean": 17.35,
+    "cpu_percent_100_frame_window_max": 21.72,
+    "cpu_windows_at_or_above_20_percent": 18,
+    "ffplay_queue_samples": 9003,
+    "ffplay_queue_mean_kb": 0.5527046540042209,
+    "ffplay_queue_max_kb": 164.0,
+    "ffplay_queue_samples_at_or_above_50_kb": 23,
+    "ffplay_queue_last_60s_mean_kb": 0.015025041736227046,
+    "capture_sequence_gaps": 0,
+    "network_queue_resets": 0
+  },
+  "mpegts_protocol_check": {
+    "ts_packets": 16279,
+    "pes_frames": 181,
+    "idr_frames": 13,
+    "pat": 13,
+    "pmt": 13,
+    "crc_and_continuity": "PASS",
+    "pts_and_pcr_monotonic": true,
+    "pts_pcr_lead_ms": 100,
+    "fps_from_pts": 60.10774870508615
+  },
+  "four_channel_cpu_percent_linear_estimate": 69.41,
+  "limitations": [
+    "Four-channel result is a linear estimate, not a four-channel measurement.",
+    "Startup ERR2 remains unresolved.",
+    "Color calibration is pending."
+  ]
+}
