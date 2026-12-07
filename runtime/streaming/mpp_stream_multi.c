@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 /* Proposed integration; compile with mpp_zero_copy.c -DMPP_ZERO_COPY_LIBRARY. */
 #include "mpp_zero_copy.h"
 #include <string.h>
@@ -6,6 +7,7 @@
 #include <errno.h>
 #include <pthread.h>
 #include <stdatomic.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -94,8 +96,28 @@ int main(void)
     for (size_t i = 0; i < CAMERA_CONFIG_COUNT; ++i) {
         if (!started[i])
             continue;
-        int rc = pthread_join(threads[i], NULL);
-        if (rc != 0 || workers[i].result != 0) {
+        int rc;
+        do {
+            struct timespec deadline;
+            if (clock_gettime(CLOCK_REALTIME, &deadline) != 0) {
+                rc = errno;
+                break;
+            }
+            deadline.tv_sec += 5;
+            rc = pthread_timedjoin_np(threads[i], NULL, &deadline);
+            /* A live stream is unbounded; enforce the timeout only on stop. */
+        } while (rc == ETIMEDOUT && !mpp_stream_stop_requested());
+        if (rc != 0) {
+            if (rc == ETIMEDOUT)
+                fprintf(stderr, "%s: join timeout; worker may be stuck\n",
+                        camera_config[i].name);
+            else
+                fprintf(stderr, "%s: join error=%d\n", camera_config[i].name, rc);
+            atomic_store(&workers[i].stop_requested, true);
+            result = EXIT_FAILURE;
+            continue; /* result is not safe to read until the worker is joined. */
+        }
+        if (workers[i].result != 0) {
             fprintf(stderr, "%s: join=%d worker=%d\n",
                     camera_config[i].name, rc, workers[i].result);
             result = EXIT_FAILURE;

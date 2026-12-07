@@ -53,6 +53,10 @@ void mpp_stream_install_signal_handlers(void)
     signal(SIGTERM, on_signal);
     signal(SIGPIPE, SIG_IGN);
 }
+int mpp_stream_stop_requested(void)
+{
+    return interrupted != 0;
+}
 static double mono(void)
 {
     struct timespec t;
@@ -494,9 +498,10 @@ static int encode_one(camera *c, unsigned index, int64_t pts, double *encode_ms)
     for (;;) {
         MppPacket packet = NULL;
         ret = c->api->encode_get_packet(c->ctx, &packet);
-        if (ret || !packet) {
+        if (ret) { fprintf(stderr, "encode_get_packet error ret=%d\n", ret); return -1; }
+        if (!packet) {
             if (mono() - start < 2.0 && !camera_stopping(c)) continue;
-            fprintf(stderr, "encode_get_packet timeout ret=%d\n", ret); return -1;
+            fprintf(stderr, "encode_get_packet timeout\n"); return -1;
         }
         bool end = !mpp_packet_is_partition(packet) || mpp_packet_is_eoi(packet);
         if (!end) {
@@ -526,7 +531,7 @@ static void cleanup(camera *c)
     if (c->cfg) mpp_enc_cfg_deinit(c->cfg);
     if (c->streaming) {
         enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-        xioctl(c->fd, VIDIOC_STREAMOFF, &type);
+        ioctl(c->fd, VIDIOC_STREAMOFF, &type);
     }
     for (unsigned i = 0; i < c->count; ++i) {
         if (c->buffers[i].imported) mpp_buffer_put(c->buffers[i].imported);
@@ -535,7 +540,7 @@ static void cleanup(camera *c)
     if (c->fd >= 0) {
         struct v4l2_requestbuffers req = {.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
             .memory = V4L2_MEMORY_MMAP, .count = 0};
-        xioctl(c->fd, VIDIOC_REQBUFS, &req);
+        ioctl(c->fd, VIDIOC_REQBUFS, &req);
         close(c->fd);
     }
     if (c->output) fclose(c->output);
@@ -555,6 +560,8 @@ static int run_stream(const camera_config_t *config,
         config->gop == 0 || config->gop > 10000 ||
         config->capture_buffers < 4 || config->capture_buffers > MAX_BUFFERS ||
         config->max_pending < 1 || config->max_pending > 16) {
+        /* max_pending validated for future multi-inflight support;
+         * current baseline profile uses single inflight only. */
         fprintf(stderr, "invalid/unsupported camera configuration\n");
         return EXIT_FAILURE;
     }

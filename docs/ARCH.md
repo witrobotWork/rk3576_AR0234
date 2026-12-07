@@ -1,5 +1,11 @@
 # RK3576 / AR0234 四路预接架构与交接
 
+## 审查修复备份（2026-12-07）
+
+`/opt/ar0234/backup-review-fixes-20261207/` 保存本轮修复前的 `mpp_zero_copy.c`、`mpp_stream_multi.c`、`mpp_zero_copy.h`、`mpp_stream_multi` 可执行文件，以及本轮 `review-fixes.diff`。
+`encode_one()` 已区分MPP错误与空包超时，`cleanup()` 使用直接ioctl；`pthread_timedjoin_np()` 在退出阶段限制每个worker等待5秒，正常推流不因5秒超时被停止。
+`mpp_stream_multi` 已重编译并部署；原 `ar0234-mpp.service` 未重启，仍运行原单路可执行文件。本轮验证包括严格编译、编码错误/空包分支测试和worker退出超时测试，未重新执行真实摄像头推流回归。
+
 ## 最新状态：多路线程与零拷贝入口已对接（2026-12-07）
 
 `mpp_stream_multi.c:41 camera_worker()` 已调用 `mpp_zero_copy.c:643 mpp_zero_copy_run()`；共享入口在 `mpp_zero_copy.h:7` 声明，独立 `main()` 通过 `MPP_ZERO_COPY_LIBRARY` 条件编译保留。
