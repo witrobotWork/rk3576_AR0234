@@ -1,0 +1,11 @@
+{
+  "windows": 53,
+  "encoded_last": 7400,
+  "fps": 60.10821721666822,
+  "cpu_mean": 16.76136859378089,
+  "cpu_min": 13.64,
+  "cpu_max": 20.4,
+  "sequence_gaps": 0,
+  "net_resets": 0,
+  "final": " device=/dev/video11 result=0 frames=7448 elapsed=123.928 fps=60.099 cpu_pct=16.43 capture_errors=0 seq_gaps=0"
+}

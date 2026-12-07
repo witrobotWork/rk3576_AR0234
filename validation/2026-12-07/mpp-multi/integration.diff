@@ -1,0 +1,380 @@
+--- /opt/ar0234/camera_config.h
++++ /opt/ar0234/camera_config.h
+@@ -3,6 +3,7 @@
+ 
+ #include <stddef.h>
+ #include <stdint.h>
++#include <time.h>
+ #include <linux/videodev2.h>
+ 
+ /* Design only: this table is NOT read by ar0234-preview.sh. */
+@@ -33,6 +34,7 @@
+     uint16_t tcp_port;
+ } camera_config_t;
+ 
++#ifndef CAMERA_CONFIG_TYPES_ONLY
+ static const camera_config_t camera_config[CAMERA_MAX_CHANNELS] = {
+     {
+         .id = 0, .enable = 1, .name = "cam0",
+@@ -66,4 +68,6 @@
+ 
+ #define CAMERA_CONFIG_COUNT (sizeof(camera_config) / sizeof(camera_config[0]))
+ 
++#endif /* CAMERA_CONFIG_TYPES_ONLY */
++
+ #endif
+--- /dev/null
++++ /opt/ar0234/mpp_zero_copy.h
+@@ -0,0 +1,9 @@
++#ifndef AR0234_MPP_ZERO_COPY_H
++#define AR0234_MPP_ZERO_COPY_H
++#include <stdatomic.h>
++#include "camera_config.h"
++/* Install once in main(), before any camera threads. */
++void mpp_stream_install_signal_handlers(void);
++int mpp_zero_copy_run(const camera_config_t *config,
++                      const atomic_bool *stop_requested);
++#endif
+--- /opt/ar0234/mpp_zero_copy.c
++++ /opt/ar0234/mpp_zero_copy.c
+@@ -22,6 +22,10 @@
+ #include <time.h>
+ #include <unistd.h>
+ 
++#define CAMERA_CONFIG_TYPES_ONLY
++#include "mpp_zero_copy.h"
++#undef CAMERA_CONFIG_TYPES_ONLY
++
+ #include <rk_mpi.h>
+ #include <mpp_buffer.h>
+ #include <mpp_frame.h>
+@@ -42,6 +46,13 @@
+  */
+ static volatile sig_atomic_t interrupted;
+ static void on_signal(int signo) { (void)signo; interrupted = 1; }
++void mpp_stream_install_signal_handlers(void)
++{
++    interrupted = 0;
++    signal(SIGINT, on_signal);
++    signal(SIGTERM, on_signal);
++    signal(SIGPIPE, SIG_IGN);
++}
+ static double mono(void)
+ {
+     struct timespec t;
+@@ -221,6 +232,8 @@
+ typedef struct { int dma_fd; size_t length; MppBuffer imported; } capture_buffer;
+ typedef struct {
+     int fd;
++    const camera_config_t *config;
++    const atomic_bool *stop_requested;
+     unsigned width, height, stride, vstride, count;
+     size_t sizeimage;
+     bool streaming;
+@@ -320,6 +333,11 @@
+     return rc;
+ }
+ 
++static bool camera_stopping(const camera *c)
++{
++    return interrupted || (c->stop_requested && atomic_load(c->stop_requested));
++}
++
+ static int queue_buffer(camera *c, unsigned index)
+ {
+     struct v4l2_plane plane = {0};
+@@ -366,7 +384,7 @@
+     }
+     fprintf(stderr, "FORMAT device=%s NV12 %ux%u planes=1 hstride=%u vstride=%u sizeimage=%zu\n",
+             device, c->width, c->height, c->stride, c->vstride, c->sizeimage);
+-    struct v4l2_requestbuffers req = {.count = 4, .type = fmt.type, .memory = V4L2_MEMORY_MMAP};
++    struct v4l2_requestbuffers req = {.count = c->config->capture_buffers, .type = fmt.type, .memory = V4L2_MEMORY_MMAP};
+     if (xioctl(c->fd, VIDIOC_REQBUFS, &req)) return -1;
+     if (req.count < 4 || req.count > MAX_BUFFERS) {
+         fprintf(stderr, "unsupported buffer count=%u\n", req.count); return -1;
+@@ -414,16 +432,16 @@
+     SET_CFG("prep:ver_stride", c->vstride);
+     SET_CFG("prep:format", MPP_FMT_YUV420SP);
+     SET_CFG("rc:mode", MPP_ENC_RC_MODE_CBR);
+-    SET_CFG("rc:bps_target", 8000000);
+-    SET_CFG("rc:bps_max", 8500000);
+-    SET_CFG("rc:bps_min", 7500000);
++    SET_CFG("rc:bps_target", c->config->bitrate);
++    SET_CFG("rc:bps_max", c->config->bitrate + c->config->bitrate / 16);
++    SET_CFG("rc:bps_min", c->config->bitrate - c->config->bitrate / 16);
+     SET_CFG("rc:fps_in_flex", 0);
+-    SET_CFG("rc:fps_in_num", 60);
+-    SET_CFG("rc:fps_in_denorm", 1);
++    SET_CFG("rc:fps_in_num", c->config->fps_num);
++    SET_CFG("rc:fps_in_denorm", c->config->fps_den);
+     SET_CFG("rc:fps_out_flex", 0);
+-    SET_CFG("rc:fps_out_num", 60);
+-    SET_CFG("rc:fps_out_denorm", 1);
+-    SET_CFG("rc:gop", 15);
++    SET_CFG("rc:fps_out_num", c->config->fps_num);
++    SET_CFG("rc:fps_out_denorm", c->config->fps_den);
++    SET_CFG("rc:gop", c->config->gop);
+     SET_CFG("rc:drop_mode", 0);
+     SET_CFG("codec:type", MPP_VIDEO_CodingAVC);
+     SET_CFG("h264:profile", 66);
+@@ -437,7 +455,9 @@
+     }
+     MppEncHeaderMode header = MPP_ENC_HEADER_MODE_EACH_IDR;
+     if (c->api->control(c->ctx, MPP_ENC_SET_HEADER_MODE, &header)) return -1;
+-    fprintf(stderr, "ENCODER H264 baseline level4.2 CBR8Mbps GOP15 fps60 no-B no-RGA one-inflight\n");
++    fprintf(stderr, "ENCODER %s baseline level4.2 bps=%u gop=%u fps=%u/%u no-RGA one-inflight\n",
++            c->config->device, c->config->bitrate, c->config->gop,
++            c->config->fps_num, c->config->fps_den);
+     return 0;
+ }
+ static bool annexb_has_idr(const uint8_t *data, size_t size)
+@@ -475,7 +495,7 @@
+         MppPacket packet = NULL;
+         ret = c->api->encode_get_packet(c->ctx, &packet);
+         if (ret || !packet) {
+-            if (mono() - start < 2.0 && !interrupted) continue;
++            if (mono() - start < 2.0 && !camera_stopping(c)) continue;
+             fprintf(stderr, "encode_get_packet timeout ret=%d\n", ret); return -1;
+         }
+         bool end = !mpp_packet_is_partition(packet) || mpp_packet_is_eoi(packet);
+@@ -520,40 +540,28 @@
+     }
+     if (c->output) fclose(c->output);
+ }
+-static void usage(const char *name)
+-{
+-    fprintf(stderr, "Usage: %s [-d /dev/video11] [-p 5100] [-H 169.254.27.40] [-n frames] [-o test.h264]\n"
+-        "TCP server: MPEG-TS/H264 with capture PTS; default infinite capture.\n", name);
+-}
+-static int number(const char *text, unsigned long max, unsigned long *out)
+-{
+-    char *end;
+-    errno = 0;
+-    unsigned long v = strtoul(text, &end, 10);
+-    if (!*text || *text == '-' || *end || errno || v > max) return -1;
+-    *out = v;
+-    return 0;
+-}
+-int main(int argc, char **argv)
+-{
+-    const char *device = "/dev/video11", *host = "169.254.27.40", *output = NULL;
+-    unsigned long port = 5100, limit = 0;
+-    int opt;
+-    while ((opt = getopt(argc, argv, "d:p:H:n:o:h")) != -1) {
+-        switch (opt) {
+-        case 'd': device = optarg; break;
+-        case 'H': host = optarg; break;
+-        case 'o': output = optarg; break;
+-        case 'p': if (number(optarg, 65535, &port) || !port) return 2; break;
+-        case 'n': if (number(optarg, 1000000000, &limit)) return 2; break;
+-        default: usage(argv[0]); return opt == 'h' ? 0 : 2;
+-        }
+-    }
+-    if (optind != argc) { usage(argv[0]); return 2; }
+-    signal(SIGINT, on_signal);
+-    signal(SIGTERM, on_signal);
+-    signal(SIGPIPE, SIG_IGN);
+-    camera c = {.fd = -1, .width = 1920, .height = 1080, .first_pts = -1,
++static int run_stream(const camera_config_t *config,
++                      const atomic_bool *stop_requested,
++                      unsigned long limit, const char *output)
++{
++    /* This minimal adapter preserves the validated 1080p60 baseline profile.
++     * Reject unsupported modes rather than silently ignoring config fields.
++     */
++    if (!config || !config->device || !config->bind_host || !config->tcp_port ||
++        config->width != 1920 || config->height != 1080 ||
++        config->fps_num != 60 || config->fps_den != 1 ||
++        config->pixel_format != V4L2_PIX_FMT_NV12 ||
++        config->bitrate == 0 || config->bitrate > 100000000 ||
++        config->gop == 0 || config->gop > 10000 ||
++        config->capture_buffers < 4 || config->capture_buffers > MAX_BUFFERS ||
++        config->max_pending < 1 || config->max_pending > 16) {
++        fprintf(stderr, "invalid/unsupported camera configuration\n");
++        return EXIT_FAILURE;
++    }
++    const char *device = config->device, *host = config->bind_host;
++    unsigned long port = config->tcp_port;
++    camera c = {.fd = -1, .config = config, .stop_requested = stop_requested,
++                .width = config->width, .height = config->height, .first_pts = -1,
+                 .net = {.listener = -1}};
+     atomic_init(&c.net.stop, false);
+     atomic_init(&c.net.request_idr, false);
+@@ -581,7 +589,7 @@
+     start_cpu = last_cpu = cpu_seconds();
+     fprintf(stderr, "START pid=%d tcp=%s:%lu mpegts-h264 buffers=%u; no CPU NV12 access\n",
+             getpid(), host, port, c.count);
+-    while (!interrupted && (!limit || encoded < limit)) {
++    while (!camera_stopping(&c) && (!limit || encoded < limit)) {
+         struct pollfd pfd = {.fd = c.fd, .events = POLLIN};
+         int rc = poll(&pfd, 1, 3000);
+         if (rc < 0 && errno == EINTR) continue;
+@@ -612,8 +620,8 @@
+         if (enc_ms > enc_max) enc_max = enc_ms;
+         if (encoded % 100 == 0) {
+             double now = mono(), cpu = cpu_seconds();
+-            fprintf(stderr, "METRIC frames=%" PRIu64 " fps=%.3f cpu_pct=%.2f enc_mean_ms=%.3f enc_max_ms=%.3f seq_gaps=%" PRIu64 " tcp_bytes=%llu net_resets=%llu\n",
+-                    encoded, 100.0 / (now - last), 100 * (cpu - last_cpu) / (now - last),
++            fprintf(stderr, "METRIC cpu_scope=process device=%s frames=%" PRIu64 " fps=%.3f cpu_pct=%.2f enc_mean_ms=%.3f enc_max_ms=%.3f seq_gaps=%" PRIu64 " tcp_bytes=%llu net_resets=%llu\n",
++                    device, encoded, 100.0 / (now - last), 100 * (cpu - last_cpu) / (now - last),
+                     enc_sum / 100, enc_max, sequence_gaps,
+                     atomic_load(&c.net.sent_bytes), atomic_load(&c.net.discarded));
+             last = now; last_cpu = cpu; enc_sum = enc_max = 0;
+@@ -623,11 +631,60 @@
+ done:
+     {
+         double elapsed = mono() - start;
+-        fprintf(stderr, "FINAL result=%d frames=%" PRIu64 " elapsed=%.3f fps=%.3f cpu_pct=%.2f capture_errors=%" PRIu64 " seq_gaps=%" PRIu64 "\n",
+-                result, encoded, elapsed, elapsed > 0 ? encoded / elapsed : 0,
++        fprintf(stderr, "FINAL device=%s result=%d frames=%" PRIu64 " elapsed=%.3f fps=%.3f cpu_pct=%.2f capture_errors=%" PRIu64 " seq_gaps=%" PRIu64 "\n",
++                device, result, encoded, elapsed, elapsed > 0 ? encoded / elapsed : 0,
+                 elapsed > 0 ? 100 * (cpu_seconds() - start_cpu) / elapsed : 0,
+                 capture_errors, sequence_gaps);
+     }
+     cleanup(&c);
+     return result;
+ }
++
++int mpp_zero_copy_run(const camera_config_t *config,
++                      const atomic_bool *stop_requested)
++{
++    return run_stream(config, stop_requested, 0, NULL);
++}
++
++#ifndef MPP_ZERO_COPY_LIBRARY
++static void usage(const char *name)
++{
++    fprintf(stderr, "Usage: %s [-d /dev/video11] [-p 5100] [-H 169.254.27.40] [-n frames] [-o test.h264]\n"
++        "TCP server: MPEG-TS/H264 with capture PTS; default infinite capture.\n", name);
++}
++static int number(const char *text, unsigned long max, unsigned long *out)
++{
++    char *end;
++    errno = 0;
++    unsigned long v = strtoul(text, &end, 10);
++    if (!*text || *text == '-' || *end || errno || v > max) return -1;
++    *out = v;
++    return 0;
++}
++int main(int argc, char **argv)
++{
++    const char *device = "/dev/video11", *host = "169.254.27.40", *output = NULL;
++    unsigned long port = 5100, limit = 0;
++    int opt;
++    while ((opt = getopt(argc, argv, "d:p:H:n:o:h")) != -1) {
++        switch (opt) {
++        case 'd': device = optarg; break;
++        case 'H': host = optarg; break;
++        case 'o': output = optarg; break;
++        case 'p': if (number(optarg, 65535, &port) || !port) return 2; break;
++        case 'n': if (number(optarg, 1000000000, &limit)) return 2; break;
++        default: usage(argv[0]); return opt == 'h' ? 0 : 2;
++        }
++    }
++    if (optind != argc) { usage(argv[0]); return 2; }
++    mpp_stream_install_signal_handlers();
++    const camera_config_t config = {
++        .enable = 1, .device = device, .bind_host = host, .tcp_port = port,
++        CAMERA_VIDEO_DEFAULTS,
++    };
++    /* Preserve the original standalone program's four-buffer default. */
++    camera_config_t standalone = config;
++    standalone.capture_buffers = 4;
++    return run_stream(&standalone, NULL, limit, output);
++}
++#endif
+--- /opt/ar0234/mpp_stream_multi.c
++++ /opt/ar0234/mpp_stream_multi.c
+@@ -1,8 +1,7 @@
+-/* DESIGN SKELETON ONLY -- not implemented, not compiled, not deployed as a service.
+- * main() contains the intended thread orchestration; workers fail with ENOSYS.
+- * No V4L2/MPP/socket operation is implemented or called by this skeleton.
+- */
+-#include "camera_config.h"
++/* Proposed integration; compile with mpp_zero_copy.c -DMPP_ZERO_COPY_LIBRARY. */
++#include "mpp_zero_copy.h"
++#include <string.h>
++#include <sys/stat.h>
+ 
+ #include <errno.h>
+ #include <pthread.h>
+@@ -42,25 +41,10 @@
+ void *camera_worker(void *opaque)
+ {
+     camera_worker_args_t *args = opaque;
+-    /* TODO: create one private runtime from args->config.
+-     * V4L2 init -> MPP init -> TCP listen -> capture start -> capture/encode/send.
+-     * camera_aiq_attach must resolve the existing AIQ owner before stream-on;
+-     * never start a second AIQ context for the same ISP just because a thread exists.
+-     * Poll capture/MPP/socket with bounded waits; check args->stop_requested.
+-     * REQBUFS(MMAP) -> QUERYBUF -> EXPBUF -> mpp_buffer_import (not DMABUF REQBUFS).
+-     * Preserve driver-reported plane count, bytesperline, sizeimage and video stride.
+-     * DQBUF index -> MppBuffer/MppFrame -> submit; no mmap/memcpy/RGA in raw path.
+-     * Do not QBUF until MPP has released that input, including delayed/split packets.
+-     * Detach/retain bounded compressed packets before releasing MPP output packets.
+-     * A slow/disconnected TCP client must not hold raw capture buffers or other lanes.
+-     * v1 TCP wire format: H.264 Annex-B, repeated SPS/PPS at IDR; no MPEG-TS.
+-     * No client: continue draining encoder; reconnect: restart output at SPS/PPS+IDR.
+-     * On local failure: clean this channel only; no reboot or sibling cancellation.
+-     * On stop: stop input -> drain/cancel MPP -> release references -> STREAMOFF
+-     * -> close exported FDs/REQBUFS(0), sockets, owned AIQ and partial init resources.
+-     * Use measured input-release semantics from the installed MPP, not guesswork.
++    /* Per-channel V4L2/MPP/TCP state lives inside run_stream().
++     * AIQ/DTS must already be configured; no automatic ISP reset here.
+      */
+-    args->result = -ENOSYS; /* Explicitly report that the worker is not implemented. */
++    args->result = mpp_zero_copy_run(args->config, &args->stop_requested);
+     return NULL;
+ }
+ 
+@@ -71,11 +55,27 @@
+     int started[CAMERA_MAX_CHANNELS] = {0};
+     int result = EXIT_SUCCESS;
+ 
+-    /* TODO before real capture: validate all enabled identities/devices/ports;
+-     * reserve per-device ownership; coordinate AIQ per isp_resource; install
+-     * SIGINT/SIGTERM handling and request stop via each worker's atomic flag.
+-     * Validation must skip disabled rows before resolving any NULL device field.
+-     */
++    /* Reject duplicate devices and bind endpoints before opening any camera. */
++    for (size_t i = 0; i < CAMERA_CONFIG_COUNT; ++i) {
++        if (!camera_config[i].enable) continue;
++        const camera_config_t *a = &camera_config[i];
++        struct stat sa;
++        if (!a->device || !a->bind_host || !a->tcp_port ||
++            stat(a->device, &sa) || !S_ISCHR(sa.st_mode))
++            return EXIT_FAILURE;
++        for (size_t j = 0; j < i; ++j) {
++            if (!camera_config[j].enable) continue;
++            const camera_config_t *b = &camera_config[j];
++            struct stat sb;
++            if (stat(b->device, &sb) || sa.st_rdev == sb.st_rdev ||
++                (a->tcp_port == b->tcp_port &&
++                 (!strcmp(a->bind_host, b->bind_host) ||
++                  !strcmp(a->bind_host, "0.0.0.0") ||
++                  !strcmp(b->bind_host, "0.0.0.0"))))
++                return EXIT_FAILURE;
++        }
++    }
++    mpp_stream_install_signal_handlers();
+     for (size_t i = 0; i < CAMERA_CONFIG_COUNT; ++i) {
+         if (!camera_config[i].enable)
+             continue;
+@@ -90,15 +90,13 @@
+         }
+         started[i] = 1;
+     }
+-    /* TODO: supervisor waits for stop/failure notifications, reports each lane,
+-     * and stops/joins only created workers. No automatic restart policy yet.
+-     */
++    /* SIGINT/SIGTERM stops all workers; one failed lane does not stop siblings. */
+     for (size_t i = 0; i < CAMERA_CONFIG_COUNT; ++i) {
+         if (!started[i])
+             continue;
+         int rc = pthread_join(threads[i], NULL);
+         if (rc != 0 || workers[i].result != 0) {
+-            fprintf(stderr, "%s: design skeleton, join=%d worker=%d\n",
++            fprintf(stderr, "%s: join=%d worker=%d\n",
+                     camera_config[i].name, rc, workers[i].result);
+             result = EXIT_FAILURE;
+         }

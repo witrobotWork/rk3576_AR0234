@@ -1,0 +1,20 @@
+{
+  "all_windows": {
+    "windows": 74,
+    "fps": 60.0986256012,
+    "cpu_mean": 16.48743701334519,
+    "cpu_min": 11.32,
+    "cpu_max": 20.4
+  },
+  "tcp_transmit_windows": {
+    "windows": 34,
+    "fps": 60.10752170841835,
+    "cpu_mean": 17.491791372220998,
+    "cpu_min": 14.7,
+    "cpu_max": 20.4
+  },
+  "scope": "process; 100-frame windows; transmit windows include boundary intervals",
+  "final": "device=/dev/video11 result=0 frames=7448 elapsed=123.928 fps=60.099 cpu_pct=16.43 capture_errors=0 seq_gaps=0",
+  "test_date_client": "2026-12-07",
+  "board_wall_clock": "unsynchronized; not used to derive performance"
+}

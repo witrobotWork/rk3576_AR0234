@@ -22,6 +22,12 @@ RK3576 Linux 6.1 单路 AR0234 工程归档：1920×1080 RAW10 双 lane 驱动�
 
 三次重启的机器可读结果见 [summary.json](validation/2026-12-06/reboot-validation/summary.json)，完整边界见 [验证记录](validation/2026-12-06/RESULTS.md)。
 
+## MPP 多路入口增量（2026-12-07）
+
+`runtime/streaming/mpp_stream_multi.c::camera_worker()` 已接入 `mpp_zero_copy_run()`；cam0实测7448帧、60.099fps、进程平均CPU16.43%，100帧窗口峰值20.40%。`ar0234-mpp.service` 仍运行原单路binary，cam1～3禁用且未做并发验证；相同NV12 1080p60通道的应用侧使用 `camera_config.h` 配置，DTS/AIQ/ISP资源仍需实机确认。
+
+完整记录见 [MPP多路对接](docs/MPP-MULTI-INTEGRATION.md)、[交接文档](docs/ARCH.md) 和 [验证证据](validation/2026-12-07/mpp-multi/summary.json)；ERR2与色卡校准状态未变。
+
 ## 目录结构
 
 ```text

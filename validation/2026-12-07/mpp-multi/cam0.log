@@ -1,0 +1,93 @@
+FORMAT device=/dev/video11 NV12 1920x1080 planes=1 hstride=1920 vstride=1080 sizeimage=3110400
+IMPORT index=0 export_fd=10 mpp_fd=10 length=3133440 raw_map=NO
+IMPORT index=1 export_fd=11 mpp_fd=11 length=3133440 raw_map=NO
+IMPORT index=2 export_fd=12 mpp_fd=12 length=3133440 raw_map=NO
+IMPORT index=3 export_fd=13 mpp_fd=13 length=3133440 raw_map=NO
+IMPORT index=4 export_fd=14 mpp_fd=14 length=3133440 raw_map=NO
+IMPORT index=5 export_fd=15 mpp_fd=15 length=3133440 raw_map=NO
+mpp[12971]: mpp_info: mpp version: 1ea951af author: xiaoxu.chen   2025-07-01 fix[base]: Fix enc cfg size
+mpp[12971]: mpp_enc: MPP_ENC_SET_RC_CFG bps 8000000 [7500000 : 8500000] fps [60:60] gop 15
+mpp[12971]: h264e_api_v2: MPP_ENC_SET_PREP_CFG w:h [1920:1080] stride [1920:1080]
+mpp[12971]: h264e_api_v2: Warning: invalid cabac_init_idc 0 for profile 66, set to -1.
+mpp[12971]: mpp_enc: mode cbr bps [7500000:8000000:8500000] fps fix [60/1] -> fix [60/1] gop i [15] v [0]
+ENCODER /dev/video11 baseline level4.2 bps=8000000 gop=15 fps=60/1 no-RGA one-inflight
+START pid=12971 tcp=169.254.27.40:5100 mpegts-h264 buffers=6; no CPU NV12 access
+METRIC cpu_scope=process device=/dev/video11 frames=100 fps=59.411 cpu_pct=17.11 enc_mean_ms=8.660 enc_max_ms=13.670 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=200 fps=60.098 cpu_pct=15.54 enc_mean_ms=8.331 enc_max_ms=8.859 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=300 fps=60.096 cpu_pct=17.93 enc_mean_ms=8.566 enc_max_ms=9.026 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=400 fps=60.139 cpu_pct=17.73 enc_mean_ms=8.378 enc_max_ms=9.261 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=500 fps=60.152 cpu_pct=15.20 enc_mean_ms=7.751 enc_max_ms=8.293 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=600 fps=60.058 cpu_pct=14.80 enc_mean_ms=7.826 enc_max_ms=8.386 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=700 fps=60.105 cpu_pct=15.00 enc_mean_ms=7.909 enc_max_ms=8.726 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=800 fps=60.117 cpu_pct=17.35 enc_mean_ms=8.371 enc_max_ms=8.883 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=900 fps=60.094 cpu_pct=17.18 enc_mean_ms=8.330 enc_max_ms=8.892 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1000 fps=60.104 cpu_pct=19.08 enc_mean_ms=8.776 enc_max_ms=9.638 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1100 fps=60.079 cpu_pct=19.92 enc_mean_ms=8.948 enc_max_ms=9.761 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1200 fps=60.138 cpu_pct=18.88 enc_mean_ms=8.737 enc_max_ms=9.312 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1300 fps=60.114 cpu_pct=13.92 enc_mean_ms=7.770 enc_max_ms=8.563 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1400 fps=60.097 cpu_pct=14.96 enc_mean_ms=7.799 enc_max_ms=8.183 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1500 fps=60.118 cpu_pct=14.31 enc_mean_ms=7.755 enc_max_ms=8.323 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1600 fps=60.116 cpu_pct=14.66 enc_mean_ms=7.696 enc_max_ms=8.229 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1700 fps=60.125 cpu_pct=11.32 enc_mean_ms=7.415 enc_max_ms=8.308 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1800 fps=60.083 cpu_pct=13.51 enc_mean_ms=7.705 enc_max_ms=8.271 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=1900 fps=60.114 cpu_pct=14.21 enc_mean_ms=7.711 enc_max_ms=8.396 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2000 fps=60.106 cpu_pct=14.35 enc_mean_ms=7.751 enc_max_ms=8.306 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2100 fps=60.107 cpu_pct=14.75 enc_mean_ms=7.776 enc_max_ms=8.038 seq_gaps=0 tcp_bytes=0 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2200 fps=60.103 cpu_pct=14.96 enc_mean_ms=7.952 enc_max_ms=8.964 seq_gaps=0 tcp_bytes=0 net_resets=0
+TCP client connected; wait SPS/PPS+IDR
+METRIC cpu_scope=process device=/dev/video11 frames=2300 fps=60.117 cpu_pct=16.42 enc_mean_ms=8.182 enc_max_ms=8.825 seq_gaps=0 tcp_bytes=878900 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2400 fps=60.100 cpu_pct=16.37 enc_mean_ms=7.938 enc_max_ms=8.908 seq_gaps=0 tcp_bytes=2409972 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2500 fps=60.110 cpu_pct=15.39 enc_mean_ms=7.666 enc_max_ms=8.314 seq_gaps=0 tcp_bytes=4153296 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2600 fps=60.122 cpu_pct=15.51 enc_mean_ms=7.812 enc_max_ms=8.491 seq_gaps=0 tcp_bytes=5981596 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2700 fps=60.088 cpu_pct=16.42 enc_mean_ms=8.124 enc_max_ms=8.829 seq_gaps=0 tcp_bytes=7517180 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2800 fps=60.103 cpu_pct=18.69 enc_mean_ms=8.418 enc_max_ms=9.296 seq_gaps=0 tcp_bytes=9283064 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=2900 fps=60.118 cpu_pct=17.53 enc_mean_ms=8.260 enc_max_ms=9.176 seq_gaps=0 tcp_bytes=11150656 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3000 fps=60.098 cpu_pct=17.88 enc_mean_ms=8.357 enc_max_ms=8.771 seq_gaps=0 tcp_bytes=12701656 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3100 fps=60.106 cpu_pct=17.95 enc_mean_ms=8.365 enc_max_ms=8.955 seq_gaps=0 tcp_bytes=14441972 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3200 fps=60.118 cpu_pct=17.69 enc_mean_ms=8.381 enc_max_ms=9.005 seq_gaps=0 tcp_bytes=16268392 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3300 fps=60.091 cpu_pct=17.91 enc_mean_ms=8.428 enc_max_ms=8.921 seq_gaps=0 tcp_bytes=17861880 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3400 fps=60.113 cpu_pct=17.69 enc_mean_ms=8.421 enc_max_ms=8.903 seq_gaps=0 tcp_bytes=19682096 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3500 fps=60.117 cpu_pct=16.43 enc_mean_ms=8.348 enc_max_ms=8.651 seq_gaps=0 tcp_bytes=21448732 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3600 fps=60.098 cpu_pct=17.17 enc_mean_ms=8.369 enc_max_ms=9.069 seq_gaps=0 tcp_bytes=23051996 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3700 fps=60.102 cpu_pct=18.61 enc_mean_ms=8.534 enc_max_ms=9.427 seq_gaps=0 tcp_bytes=24789304 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3800 fps=60.123 cpu_pct=20.40 enc_mean_ms=8.700 enc_max_ms=9.526 seq_gaps=0 tcp_bytes=26521912 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=3900 fps=60.105 cpu_pct=19.95 enc_mean_ms=8.530 enc_max_ms=9.362 seq_gaps=0 tcp_bytes=28159204 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4000 fps=60.146 cpu_pct=19.08 enc_mean_ms=8.428 enc_max_ms=9.147 seq_gaps=0 tcp_bytes=29950656 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4100 fps=60.079 cpu_pct=18.21 enc_mean_ms=8.311 enc_max_ms=8.941 seq_gaps=0 tcp_bytes=31767112 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4200 fps=60.094 cpu_pct=18.97 enc_mean_ms=8.410 enc_max_ms=8.866 seq_gaps=0 tcp_bytes=33399140 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4300 fps=60.111 cpu_pct=19.30 enc_mean_ms=8.628 enc_max_ms=9.363 seq_gaps=0 tcp_bytes=35150736 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4400 fps=60.104 cpu_pct=19.28 enc_mean_ms=8.633 enc_max_ms=9.051 seq_gaps=0 tcp_bytes=36928840 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4500 fps=60.098 cpu_pct=20.30 enc_mean_ms=8.821 enc_max_ms=9.360 seq_gaps=0 tcp_bytes=38571208 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4600 fps=60.130 cpu_pct=14.70 enc_mean_ms=7.997 enc_max_ms=9.017 seq_gaps=0 tcp_bytes=40352320 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4700 fps=60.120 cpu_pct=15.42 enc_mean_ms=7.650 enc_max_ms=7.987 seq_gaps=0 tcp_bytes=42137380 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4800 fps=60.091 cpu_pct=15.87 enc_mean_ms=7.696 enc_max_ms=8.201 seq_gaps=0 tcp_bytes=43814528 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=4900 fps=60.106 cpu_pct=16.63 enc_mean_ms=7.706 enc_max_ms=8.280 seq_gaps=0 tcp_bytes=45618952 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5000 fps=60.148 cpu_pct=17.15 enc_mean_ms=7.786 enc_max_ms=8.427 seq_gaps=0 tcp_bytes=47369232 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5100 fps=60.066 cpu_pct=17.16 enc_mean_ms=8.086 enc_max_ms=9.266 seq_gaps=0 tcp_bytes=49001072 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5200 fps=60.131 cpu_pct=17.34 enc_mean_ms=8.126 enc_max_ms=8.625 seq_gaps=0 tcp_bytes=50858136 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5300 fps=60.080 cpu_pct=18.15 enc_mean_ms=8.247 enc_max_ms=9.020 seq_gaps=0 tcp_bytes=52577772 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5400 fps=60.139 cpu_pct=17.55 enc_mean_ms=8.012 enc_max_ms=9.423 seq_gaps=0 tcp_bytes=54170508 net_resets=0
+TCP client connected; wait SPS/PPS+IDR
+METRIC cpu_scope=process device=/dev/video11 frames=5500 fps=60.138 cpu_pct=15.60 enc_mean_ms=7.667 enc_max_ms=8.043 seq_gaps=0 tcp_bytes=55949364 net_resets=0
+TCP client disconnected/slow; raw capture continues
+METRIC cpu_scope=process device=/dev/video11 frames=5600 fps=60.046 cpu_pct=16.00 enc_mean_ms=8.148 enc_max_ms=8.985 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5700 fps=60.110 cpu_pct=18.26 enc_mean_ms=8.404 enc_max_ms=9.063 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5800 fps=60.121 cpu_pct=15.76 enc_mean_ms=8.029 enc_max_ms=8.831 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=5900 fps=60.125 cpu_pct=14.79 enc_mean_ms=7.703 enc_max_ms=8.355 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6000 fps=60.105 cpu_pct=16.13 enc_mean_ms=8.069 enc_max_ms=10.495 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6100 fps=60.080 cpu_pct=15.83 enc_mean_ms=7.878 enc_max_ms=8.702 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6200 fps=60.095 cpu_pct=17.18 enc_mean_ms=8.436 enc_max_ms=9.042 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6300 fps=60.125 cpu_pct=16.69 enc_mean_ms=8.476 enc_max_ms=9.093 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6400 fps=60.123 cpu_pct=17.12 enc_mean_ms=8.292 enc_max_ms=8.888 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6500 fps=60.155 cpu_pct=14.79 enc_mean_ms=7.746 enc_max_ms=8.487 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6600 fps=60.042 cpu_pct=15.35 enc_mean_ms=7.719 enc_max_ms=8.452 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6700 fps=60.136 cpu_pct=15.29 enc_mean_ms=7.677 enc_max_ms=8.224 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6800 fps=60.118 cpu_pct=15.53 enc_mean_ms=7.675 enc_max_ms=8.073 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=6900 fps=60.083 cpu_pct=15.27 enc_mean_ms=7.676 enc_max_ms=8.168 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=7000 fps=60.115 cpu_pct=14.48 enc_mean_ms=7.597 enc_max_ms=8.343 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=7100 fps=60.137 cpu_pct=14.25 enc_mean_ms=7.659 enc_max_ms=8.117 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=7200 fps=60.068 cpu_pct=14.23 enc_mean_ms=7.788 enc_max_ms=8.255 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=7300 fps=60.100 cpu_pct=14.08 enc_mean_ms=7.836 enc_max_ms=8.488 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+METRIC cpu_scope=process device=/dev/video11 frames=7400 fps=60.139 cpu_pct=13.64 enc_mean_ms=7.811 enc_max_ms=8.210 seq_gaps=0 tcp_bytes=57434188 net_resets=0
+FINAL device=/dev/video11 result=0 frames=7448 elapsed=123.928 fps=60.099 cpu_pct=16.43 capture_errors=0 seq_gaps=0
+mpp[12971]: mpp_buffer: mpp_buffer_service_deinit cleaning misc group

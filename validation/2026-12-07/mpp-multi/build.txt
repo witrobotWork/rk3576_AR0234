@@ -1,0 +1,8 @@
+Build result: PASS (exit 0; no warnings/errors in build.log or build-standalone.log).
+Host: Windows WSL Ubuntu; compiler: aarch64-linux-gnu-gcc.
+Headers/library: copied from board; no board package changes.
+
+cd /mnt/d/ksysking/rk3576-preview-20261207/integration-proposal
+aarch64-linux-gnu-gcc -std=c11 -O2 -Wall -Wextra -Werror -DMPP_ZERO_COPY_LIBRARY -I../mpp-headers-board mpp_zero_copy.c mpp_stream_multi.c ../librockchip_mpp.board.so -lpthread -o mpp_stream_multi
+
+Standalone compatibility build: same flags/headers/library, omit -DMPP_ZERO_COPY_LIBRARY and mpp_stream_multi.c; do not replace the production binary.
