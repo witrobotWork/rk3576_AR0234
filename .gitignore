@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+artifacts/
+*.img
+*.raw
+*.nv12
+*.mp4
+*.ko
+*.o
+*.tar.gz
+*.zip
+.env
+auth.json
+config.toml

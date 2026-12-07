@@ -1,0 +1,74 @@
+[
+  {
+    "test": "default",
+    "frames": 120,
+    "first": 0,
+    "last": 119,
+    "gaps": 0,
+    "err2": [
+      "[   38.691837] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 0,
+    "faults": 0
+  },
+  {
+    "test": "0",
+    "frames": 120,
+    "first": 0,
+    "last": 119,
+    "gaps": 0,
+    "err2": [
+      "[   62.283854] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 0,
+    "faults": 0
+  },
+  {
+    "test": "1",
+    "frames": 8,
+    "first": 0,
+    "last": 7,
+    "gaps": 0,
+    "err2": [
+      "[   64.469631] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 85,
+    "faults": 0
+  },
+  {
+    "test": "raw-default",
+    "frames": 120,
+    "first": 0,
+    "last": 119,
+    "gaps": 0,
+    "err2": [
+      "[  124.431299] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 0,
+    "faults": 0
+  },
+  {
+    "test": "2",
+    "frames": 120,
+    "first": 0,
+    "last": 119,
+    "gaps": 0,
+    "err2": [
+      "[  145.436604] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 0,
+    "faults": 0
+  },
+  {
+    "test": "3",
+    "frames": 120,
+    "first": 0,
+    "last": 119,
+    "gaps": 0,
+    "err2": [
+      "[  148.706765] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ],
+    "size_errors": 0,
+    "faults": 0
+  }
+]

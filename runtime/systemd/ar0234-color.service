@@ -1,0 +1,16 @@
+[Unit]
+Description=AR0234 exposure and baseline white balance
+Requires=ar0234-readback.service
+After=ar0234-readback.service
+ConditionPathExists=/sys/bus/i2c/devices/4-0010/driver
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /opt/ar0234/ar0234_aiq.py /opt/ar0234/ar0234_uncalibrated.json
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+diff --git a/device/rockchip/common/scripts/mk-kernel.sh b/device/rockchip/common/scripts/mk-kernel.sh
+index bad0632e4..c12dd6887 100755
+--- a/device/rockchip/common/scripts/mk-kernel.sh
++++ b/device/rockchip/common/scripts/mk-kernel.sh
+@@ -57,6 +57,9 @@ create_multi_dts()
+ 	
+ 		# start build
+ 		DTSI_LENGTH=${#DTSI_ARRAY1[*]}
++		if [ "$DTSI_LENGTH" -eq 0 ]; then
++			run_command $KMAKE "$RK_KERNEL_DTS_NAME.img"
++		fi
+ 		message -i '/^#include \"rk-lcd-[^h][^yu]/ s/^/\/\//' $DTS_DIR		# commemt lcd dtsi that have included
+ 		
+ 		for((y=0;y<$DTSI_LENGTH;y++));
+diff --git a/kernel-6.1/scripts/mkmultidtb.py b/kernel-6.1/scripts/mkmultidtb.py
+index 0b4bd09d1..cd2d4c05c 100755
+--- a/kernel-6.1/scripts/mkmultidtb.py
++++ b/kernel-6.1/scripts/mkmultidtb.py
+@@ -258,6 +258,10 @@ DTBS['rk3576-core-v1-linux'] = OrderedDict([
+ 		('rk3576-core-v1-linux', ''),
+ ])
+ 
++DTBS['rk3576-core-v1-ar0234-linux'] = OrderedDict([
++                ('rk3576-core-v1-ar0234-linux', ''),
++])
++
+ 
+ def main():
+     if (len(sys.argv) < 2) or (sys.argv[1] == '-h'):

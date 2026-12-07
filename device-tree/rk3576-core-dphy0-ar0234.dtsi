@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: (GPL-2.0+ OR MIT) */
+/*
+ * Optional DECXIN-3478V1 / AR0234 CAM0 wiring.
+ * Include this after rk3576-core-dphy0-imx415.dtsi when switching CAM0 to
+ * AR0234. It is deliberately not included by the default board DTS.
+ *
+ * The module has its own 24 MHz clock. Pins 5/6 are NC and R31 on the
+ * board's pin 22 is unpopulated, so do not request reset, xvclk or pwdn.
+ */
+
+&imx415 {
+	status = "disabled";
+};
+
+&imx415_out0 {
+	/delete-property/ remote-endpoint;
+};
+
+&mipi_in_ucam0 {
+	remote-endpoint = <&ar0234_out0>;
+	data-lanes = <1 2>;
+};
+
+&i2c4 {
+	ar0234: ar0234@10 {
+		compatible = "onnn,ar0234";
+		reg = <0x10>;
+		status = "okay";
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "DECXIN-3478V1";
+		rockchip,camera-module-lens-name = "unknown";
+
+		port {
+			ar0234_out0: endpoint {
+				remote-endpoint = <&mipi_in_ucam0>;
+				data-lanes = <1 2>;
+				link-frequencies = /bits/ 64 <450000000>;
+			};
+		};
+	};
+};

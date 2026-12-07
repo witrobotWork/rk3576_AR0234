@@ -1,0 +1,95 @@
+--- a/kernel-6.1/drivers/media/platform/rockchip/cif/mipi-csi2.c
++++ b/kernel-6.1/drivers/media/platform/rockchip/cif/mipi-csi2.c
+@@ -24,6 +24,10 @@
+ static int csi2_debug;
+ module_param_named(debug_csi2, csi2_debug, int, 0644);
+ MODULE_PARM_DESC(debug_csi2, "Debug level (0-1)");
++static bool ar0234_receiver_after_dphy;
++module_param(ar0234_receiver_after_dphy, bool, 0644);
++MODULE_PARM_DESC(ar0234_receiver_after_dphy,
++		 "Release AR0234 CSI reset only after the DPHY is configured");
+ 
+ #define write_csihost_reg(base, addr, val)  writel(val, (addr) + (base))
+ #define read_csihost_reg(base, addr) readl((addr) + (base))
+@@ -173,7 +177,7 @@
+ }
+ 
+ static void csi2_enable(struct csi2_hw *csi2_hw,
+-			enum host_type_t host_type)
++			enum host_type_t host_type, bool defer_reset)
+ {
+ 	void __iomem *base = csi2_hw->base;
+ 	struct csi2_dev *csi2 = csi2_hw->csi2;
+@@ -231,10 +235,11 @@
+ 		csi2->is_check_sot_sync = true;
+ 	}
+ 
+-	write_csihost_reg(base, CSIHOST_RESETN, 1);
+-}
+-
+-static int csi2_hw_start(struct csi2_hw *csi2_hw, enum host_type_t host_type)
++	write_csihost_reg(base, CSIHOST_RESETN, defer_reset ? 0 : 1);
++}
++
++static int csi2_hw_start(struct csi2_hw *csi2_hw, enum host_type_t host_type,
++			bool defer_reset)
+ {
+ 	int ret = 0;
+ 
+@@ -249,7 +254,7 @@
+ 	}
+ 	enable_irq(csi2_hw->irq1);
+ 	enable_irq(csi2_hw->irq2);
+-	csi2_enable(csi2_hw, host_type);
++	csi2_enable(csi2_hw, host_type, defer_reset);
+ 	return ret;
+ }
+ 
+@@ -266,6 +271,8 @@
+ static int csi2_start(struct csi2_dev *csi2)
+ {
+ 	enum host_type_t host_type;
++	struct v4l2_subdev *terminal_sensor = NULL;
++	bool defer_reset = false;
+ 	int ret = 0, i;
+ 	int csi_idx = 0;
+ 
+@@ -281,10 +288,16 @@
+ 		host_type = RK_DSI_RXHOST;
+ 	else
+ 		host_type = RK_CSI_RXHOST;
++	if (READ_ONCE(ar0234_receiver_after_dphy)) {
++		get_remote_terminal_sensor(&csi2->sd, &terminal_sensor);
++		defer_reset = terminal_sensor &&
++			strstr(terminal_sensor->name, "ar0234");
++	}
+ 
+ 	for (i = 0; i < csi2->csi_info.csi_num; i++) {
+ 		csi_idx = csi2->csi_info.csi_idx[i];
+-		ret |= csi2_hw_start(csi2->csi2_hw[csi_idx], host_type);
++		ret |= csi2_hw_start(csi2->csi2_hw[csi_idx], host_type,
++				    defer_reset);
+ 	}
+ 
+ 	pr_debug("stream sd: %s\n", csi2->src_sd->name);
+@@ -292,6 +305,20 @@
+ 	ret = (ret && ret != -ENOIOCTLCMD) ? ret : 0;
+ 	if (ret)
+ 		goto err_assert_reset;
++	if (defer_reset) {
++		usleep_range(1000, 1100);
++		for (i = 0; i < csi2->csi_info.csi_num; i++) {
++			struct csi2_hw *hw;
++
++			csi_idx = csi2->csi_info.csi_idx[i];
++			hw = csi2->csi2_hw[csi_idx];
++			if (atomic_read(&hw->stream_count) == 1) {
++				dev_info(hw->dev, "AR0234 DPHY ready, state 0x%x\n",
++					 read_csihost_reg(hw->base, CSIHOST_PHY_STATE));
++				write_csihost_reg(hw->base, CSIHOST_RESETN, 1);
++			}
++		}
++	}
+ 
+ 	for (i = 0; i < RK_CSI2_ERR_MAX; i++)
+ 		csi2->err_list[i].cnt = 0;

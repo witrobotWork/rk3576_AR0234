@@ -1,0 +1,13 @@
+[Unit]
+Description=AR0234 ISP readback mode
+After=systemd-modules-load.service
+Before=multi-user.target
+ConditionPathExists=/sys/module/video_rkisp/parameters/rdbk_auto
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo Y > /sys/module/video_rkisp/parameters/rdbk_auto'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

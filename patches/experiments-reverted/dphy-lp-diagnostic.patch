@@ -1,0 +1,65 @@
+--- a/kernel-6.1/drivers/media/i2c/ar0234.c
++++ b/kernel-6.1/drivers/media/i2c/ar0234.c
+@@ -62,6 +62,10 @@
+ static uint stream_on_delay_us;
+ module_param(stream_on_delay_us, uint, 0644);
+ MODULE_PARM_DESC(stream_on_delay_us, "Receiver settle delay before stream on, capped at 100000 us");
++static int dphy_lp_profile = -1;
++module_param(dphy_lp_profile, int, 0644);
++MODULE_PARM_DESC(dphy_lp_profile,
++		 "LP diagnostic: -1 BSP default, 0/1 polarity, 2/3 hysteresis");
+ 
+ struct ar0234_reg {
+ 	u16 addr;
+@@ -637,6 +641,36 @@
+ 	struct rkmodule_inf *inf = arg;
+ 	int ret;
+ 
++	if (cmd == RKMODULE_GET_CSI_DPHY_PARAM) {
++		struct rkmodule_csi_dphy_param *param = arg;
++		int profile = READ_ONCE(dphy_lp_profile);
++
++		if (profile == -1)
++			return -ENOIOCTLCMD;
++		if (profile < 0 || profile > 3)
++			return -EINVAL;
++		*param = (struct rkmodule_csi_dphy_param) {
++			.vendor = PHY_VENDOR_SAMSUNG,
++			.lp_vol_ref = 3,
++			.lp_hys_sw = {3, 0, 0, 0},
++			.lp_escclk_pol_sel = {1, 0, 0, 0},
++			.skew_data_cal_clk = {0, 3, 3, 3},
++			.clk_hs_term_sel = 2,
++			.data_hs_term_sel = {2, 2, 2, 2},
++		};
++		if (profile == 0)
++			param->lp_escclk_pol_sel[0] = 0;
++		else if (profile == 1)
++			param->lp_escclk_pol_sel[1] = 1;
++		else if (profile == 2)
++			param->lp_hys_sw[0] = 0;
++		else
++			param->lp_hys_sw[1] = 3;
++		dev_info(&sensor->client->dev, "DPHY LP diagnostic profile %d\n",
++			 profile);
++		return 0;
++	}
++
+ 	if (cmd == RKMODULE_SET_QUICK_STREAM) {
+ 		mutex_lock(&sensor->mutex);
+ 		if (!sensor->streaming)
+@@ -669,6 +703,14 @@
+ 		if (copy_from_user(&on, compat_ptr(arg), sizeof(on)))
+ 			return -EFAULT;
+ 		return ar0234_ioctl(sd, cmd, &on);
++	}
++	if (cmd == RKMODULE_GET_CSI_DPHY_PARAM) {
++		struct rkmodule_csi_dphy_param param;
++
++		ret = ar0234_ioctl(sd, cmd, &param);
++		if (!ret && copy_to_user(compat_ptr(arg), &param, sizeof(param)))
++			return -EFAULT;
++		return ret;
+ 	}
+ 
+ 	if (cmd != RKMODULE_GET_MODULE_INFO)

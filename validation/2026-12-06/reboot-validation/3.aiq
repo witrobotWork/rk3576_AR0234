@@ -1,0 +1,151 @@
+Jul 29 04:00:32 ubuntu2404 systemd[1]: Started ar0234-color.service - AR0234 exposure and baseline white balance.
+Jul 29 04:00:38 ubuntu2404 python3[869]: XCORE:K:m00_b_ar0234 4-0010: create preinitCfg success !
+Jul 29 04:00:38 ubuntu2404 python3[869]: preinit 0
+Jul 29 04:00:38 ubuntu2404 python3[869]: rkaiq log level ff1
+Jul 29 04:00:38 ubuntu2404 python3[869]: XCORE:K:rk_aiq_init_lib, ISP HW ver: 39
+Jul 29 04:00:38 ubuntu2404 python3[869]: ************************** VERSION INFOS **************************
+Jul 29 04:00:38 ubuntu2404 python3[869]: version release date: 2025-05-26
+Jul 29 04:00:38 ubuntu2404 python3[869]:          AIQ:       AIQ v6.0x30.4
+Jul 29 04:00:38 ubuntu2404 python3[869]: git logs:
+Jul 29 04:00:38 ubuntu2404 python3[869]: 9f531ad52 sync to 07e565b62 AIRMS: fix crash when no aiisp driver
+Jul 29 04:00:38 ubuntu2404 python3[869]: 07114a402 release v6.0x30.4
+Jul 29 04:00:38 ubuntu2404 python3[869]: 24f6f1dd3 iqfiles: isp32_lite: add ov5695_TongJu_CHT842-MD.json
+Jul 29 04:00:38 ubuntu2404 python3[869]: af06868e7 hwi_c: fix frame rate decreased by condition wait
+Jul 29 04:00:38 ubuntu2404 python3[869]: e213bf37b iqfiles: install iqfiles and models
+Jul 29 04:00:38 ubuntu2404 python3[869]: ************************ VERSION INFOS END ************************
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module DM: opMode:1,en:1,bypass:0,man_ptr:0x26158278
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module BTNR: opMode:1,en:1,bypass:0,man_ptr:0x2615f7b0
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module YNR: opMode:1,en:1,bypass:0,man_ptr:0x26160cbc
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module CNR: opMode:1,en:1,bypass:0,man_ptr:0x26161cfc
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module gamma: opMode:1,en:1,bypass:0,man_ptr:0x26159342
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module SHARP: opMode:1,en:1,bypass:0,man_ptr:0x26163658
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module drc: opMode:1,en:1,bypass:0,man_ptr:0x2615a798
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module trans: opMode:2,en:1,bypass:0,man_ptr:0x2615a908
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module dehaze: opMode:1,en:1,bypass:0,man_ptr:0x2615b3a8
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module BLC: opMode:1,en:0,bypass:1,man_ptr:0x26150fce
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module DPC: opMode:1,en:1,bypass:0,man_ptr:0x2615c554
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module GIC: opMode:1,en:0,bypass:0,man_ptr:0x26157b74
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module CAC: opMode:1,en:0,bypass:1,man_ptr:0x26164030
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module LDC: opMode:1,en:0,bypass:1,man_ptr:0x263eca50
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module HISTEQ: opMode:1,en:1,bypass:0,man_ptr:0x2615b934
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module csm: opMode:2,en:1,bypass:0,man_ptr:0x2616a3b8
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module MERGE: opMode:1,en:1,bypass:0,man_ptr:0x26159098
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module LSC: opMode:1,en:0,bypass:1,man_ptr:0x2615c984
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module rgbir: opMode:1,en:0,bypass:1,man_ptr:0x2615be4c
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module cgc: opMode:1,en:1,bypass:0,man_ptr:0x2616a3e6
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module cp: opMode:2,en:1,bypass:0,man_ptr:0x2615c632
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module ie: opMode:2,en:0,bypass:0,man_ptr:0x2615c63f
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module gain: opMode:2,en:1,bypass:0,man_ptr:0x2616a48c
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module 3DLUT: opMode:1,en:0,bypass:1,man_ptr:0x26152250
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:Module CCM: opMode:1,en:0,bypass:1,man_ptr:0x26151854
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:00:39 ubuntu2404 python3[869]: CAMHW:E:failed to set hflip (val: 0)
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_init success. iq:/opt/ar0234/ar0234_uncalibrated.json
+Jul 29 04:00:39 ubuntu2404 python3[869]: CAMHW:E:failed to set hdr mode 0
+Jul 29 04:00:39 ubuntu2404 python3[869]: CAMHW:E:failed to set hdr mode 0
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:CSM: 0x2641e5f1, man en:1, bypass:0
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:CP: 0x2641e6b1, man en:1, bypass:0
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:IE: 0x2641e771, man en:0, bypass:0
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:GAIN: 0x2641f141, man en:1, bypass:0
+Jul 29 04:00:39 ubuntu2404 python3[869]: CAMHW:K:buf[0]: iir_fd 28, iir_size 3628800
+Jul 29 04:00:39 ubuntu2404 python3[869]: CAMHW:K:get bay3dbuf: iir buf_cnt is 1 iir_size is 3628800
+Jul 29 04:00:39 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_prepare success. mode:0
+Jul 29 04:00:39 ubuntu2404 python3[869]: prepare 0
+Jul 29 04:00:39 ubuntu2404 python3[869]: AR0234_AIQ_WAITING
+Jul 29 04:01:05 ubuntu2404 python3[869]: CAMHW:K:cid[0] AiqCamHw_start success. isGroup:0, isOnline:1, isMultiIsp:0, init_ens:0x1ffcc7fe4629
+Jul 29 04:01:05 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_start success.
+Jul 29 04:01:05 ubuntu2404 python3[869]: start 0
+Jul 29 04:01:05 ubuntu2404 python3[869]: wb_mode 0
+Jul 29 04:01:05 ubuntu2404 python3[869]: wb_gain 0
+Jul 29 04:01:05 ubuntu2404 python3[869]: COLOR_SETTINGS {'wb_mode': 'manual', 'wb_gains': [1.2, 1.0, 1.0, 1.5]}
+Jul 29 04:01:05 ubuntu2404 python3[869]: AR0234_AIQ_READY
+Jul 29 04:01:15 ubuntu2404 python3[869]: FINAL_WB_GAINS [1.2000000476837158, 1.0, 1.0, 1.5]
+Jul 29 04:01:15 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_stop success.
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:hdlGrp: 8 list items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_EXPOSURE_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AWB_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AWBGAIN_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AF_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_DPCC_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_MERGE_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_CCM_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_LSC_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_BLC_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_GIC_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_DEBAYER_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_LUT3D_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_DEHAZE_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AGAMMA_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_CSM_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_CGC_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_GAIN_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_CP_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_IE_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_IRIS_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_TNR_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_YNR_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_UVNR_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_SHARPEN_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_FOCUS_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_DRC_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_CAC_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AFD_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_RGBIR_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_LDC_PARAM: 3 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_AESTATS_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:RESULT_TYPE_HISTEQ_PARAM: 2 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:AePreRes: 1 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:AwbProcRes: 1 pool items are still in use !
+Jul 29 04:01:16 ubuntu2404 python3[869]: AF:E:E:quit PdafStreamHelperThd!
+Jul 29 04:01:16 ubuntu2404 python3[869]: IPCSERVER:K:message_receiver_deinit free
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_deinit_locked success.
+Jul 29 04:01:16 ubuntu2404 python3[869]: preinit 0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module DM: opMode:1,en:1,bypass:0,man_ptr:0x26158278
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module BTNR: opMode:1,en:1,bypass:0,man_ptr:0x2615f7b0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module YNR: opMode:1,en:1,bypass:0,man_ptr:0x26160cbc
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module CNR: opMode:1,en:1,bypass:0,man_ptr:0x26161cfc
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module gamma: opMode:1,en:1,bypass:0,man_ptr:0x26159342
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module SHARP: opMode:1,en:1,bypass:0,man_ptr:0x26163658
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module drc: opMode:1,en:1,bypass:0,man_ptr:0x2615a798
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module trans: opMode:2,en:1,bypass:0,man_ptr:0x2615a908
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module dehaze: opMode:1,en:1,bypass:0,man_ptr:0x2615b3a8
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module BLC: opMode:1,en:0,bypass:1,man_ptr:0x26150fce
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module DPC: opMode:1,en:1,bypass:0,man_ptr:0x2615c554
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module GIC: opMode:1,en:1,bypass:1,man_ptr:0x26157b74
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module CAC: opMode:1,en:1,bypass:1,man_ptr:0x26164030
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module LDC: opMode:1,en:0,bypass:1,man_ptr:0x263fc590
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module HISTEQ: opMode:1,en:1,bypass:0,man_ptr:0x2615b934
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module csm: opMode:2,en:1,bypass:0,man_ptr:0x2616a3b8
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module MERGE: opMode:1,en:1,bypass:0,man_ptr:0x26159098
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module LSC: opMode:1,en:0,bypass:1,man_ptr:0x2615c984
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module rgbir: opMode:1,en:0,bypass:1,man_ptr:0x2615be4c
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module cgc: opMode:1,en:1,bypass:0,man_ptr:0x2616a3e6
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module cp: opMode:2,en:1,bypass:0,man_ptr:0x2615c632
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module ie: opMode:2,en:0,bypass:0,man_ptr:0x2615c63f
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module gain: opMode:2,en:1,bypass:0,man_ptr:0x2616a48c
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module 3DLUT: opMode:1,en:0,bypass:1,man_ptr:0x26152250
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:Module CCM: opMode:1,en:0,bypass:1,man_ptr:0x26151854
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:E:This module doesn't support bypass feature
+Jul 29 04:01:16 ubuntu2404 python3[869]: CAMHW:E:failed to set hflip (val: 0)
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_init success. iq:/opt/ar0234/ar0234_uncalibrated.json
+Jul 29 04:01:16 ubuntu2404 python3[869]: CAMHW:E:failed to set hdr mode 0
+Jul 29 04:01:16 ubuntu2404 python3[869]: CAMHW:E:failed to set hdr mode 0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:CSM: 0x263e9ef1, man en:1, bypass:0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:CP: 0x263e9fb1, man en:1, bypass:0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:IE: 0x263ea071, man en:0, bypass:0
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:GAIN: 0x263ea9a1, man en:1, bypass:0
+Jul 29 04:01:16 ubuntu2404 python3[869]: CAMHW:K:buf[0]: iir_fd 28, iir_size 3628800
+Jul 29 04:01:16 ubuntu2404 python3[869]: CAMHW:K:get bay3dbuf: iir buf_cnt is 1 iir_size is 3628800
+Jul 29 04:01:16 ubuntu2404 python3[869]: XCORE:K:cid[0] rk_aiq_uapi2_sysctl_prepare success. mode:0
+Jul 29 04:01:16 ubuntu2404 python3[869]: prepare 0
+Jul 29 04:01:16 ubuntu2404 python3[869]: AR0234_AIQ_WAITING

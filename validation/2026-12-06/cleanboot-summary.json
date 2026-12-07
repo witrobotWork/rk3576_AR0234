@@ -1,0 +1,32 @@
+[
+  {
+    "test": "cleanboot",
+    "frames": 600,
+    "first": 0,
+    "last": 599,
+    "gaps": 0,
+    "errors": [
+      "[  251.967630] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ]
+  },
+  {
+    "test": "repeat600",
+    "frames": 600,
+    "first": 0,
+    "last": 599,
+    "gaps": 0,
+    "errors": [
+      "[  375.178264] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ]
+  },
+  {
+    "test": "minute",
+    "frames": 3600,
+    "first": 0,
+    "last": 3599,
+    "gaps": 0,
+    "errors": [
+      "[  862.338710] (0x27c80000)MIPI_CSI2 ERR2:0x30000 "
+    ]
+  }
+]

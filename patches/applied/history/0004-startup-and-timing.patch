@@ -1,0 +1,242 @@
+--- a/kernel-6.1/drivers/media/i2c/ar0234.c
++++ b/kernel-6.1/drivers/media/i2c/ar0234.c
+@@ -40,6 +40,9 @@
+ #define AR0234_WIDTH            1920
+ #define AR0234_HEIGHT           1080
+ #define AR0234_VTS              0x0448
++#define AR0234_FLL_OVERHEAD     5
++/* 680 sequencer clocks per line, expressed at the 180 MHz pixel rate. */
++#define AR0234_LINE_PIXELS      (0x02a8 * 4)
+ #define AR0234_EXPOSURE_DEFAULT 0x01ce
+ #define AR0234_GAIN_DEFAULT     0x000d
+ #define AR0234_MBUS_CODE        MEDIA_BUS_FMT_SGRBG10_1X10
+@@ -47,6 +50,15 @@
+ /* The sensor's 45 MHz sequencer clock is not the MIPI pixel rate. */
+ #define AR0234_PIXEL_RATE       180000000LL
+ #define AR0234_LINK_FREQ        450000000LL
++
++static bool init_before_stream = true;
++module_param(init_before_stream, bool, 0644);
++MODULE_PARM_DESC(init_before_stream,
++		 "Initialize in s_power before enabling the CSI receiver");
++static bool mode_select_stream;
++module_param(mode_select_stream, bool, 0644);
++MODULE_PARM_DESC(mode_select_stream,
++		 "Use the 8-bit SMIA MODE_SELECT register for stream control");
+ 
+ struct ar0234_reg {
+ 	u16 addr;
+@@ -237,6 +249,8 @@
+ 	struct v4l2_ctrl *vblank;
+ 	struct mutex mutex;
+ 	bool streaming;
++	bool powered;
++	bool initialized;
+ 	u32 module_index;
+ 	const char *module_facing;
+ 	const char *module_name;
+@@ -322,6 +336,7 @@
+ {
+ 	struct ar0234 *sensor = to_ar0234(dev_get_drvdata(dev));
+ 
++	sensor->initialized = false;
+ 	if (sensor->reset_gpio)
+ 		gpiod_set_value_cansleep(sensor->reset_gpio, 1);
+ 	clk_disable_unprepare(sensor->xvclk);
+@@ -339,9 +354,9 @@
+ 
+ 	if (ctrl->id == V4L2_CID_VBLANK)
+ 		__v4l2_ctrl_modify_range(sensor->exposure, 1,
+-			AR0234_HEIGHT + ctrl->val - 4, 1,
++			AR0234_HEIGHT + ctrl->val - AR0234_FLL_OVERHEAD - 4, 1,
+ 			min(sensor->exposure->val,
+-			    AR0234_HEIGHT + ctrl->val - 4));
++			    AR0234_HEIGHT + ctrl->val - AR0234_FLL_OVERHEAD - 4));
+ 
+ 	ret = pm_runtime_get_if_in_use(dev);
+ 	if (ret <= 0)
+@@ -350,7 +365,7 @@
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_VBLANK:
+ 		ret = ar0234_write_reg(sensor, AR0234_FRAME_LEN_REG,
+-				       AR0234_HEIGHT + ctrl->val);
++				       AR0234_HEIGHT + ctrl->val - AR0234_FLL_OVERHEAD);
+ 		break;
+ 	case V4L2_CID_EXPOSURE:
+ 		ret = ar0234_write_reg(sensor, AR0234_EXPOSURE_REG, ctrl->val);
+@@ -374,9 +389,10 @@
+ {
+ 	struct v4l2_ctrl_handler *handler = &sensor->ctrl_handler;
+ 	struct v4l2_ctrl *link_freq;
++	struct v4l2_ctrl *hblank;
+ 	int ret;
+ 
+-	ret = v4l2_ctrl_handler_init(handler, 5);
++	ret = v4l2_ctrl_handler_init(handler, 6);
+ 	if (ret)
+ 		return ret;
+ 	handler->lock = &sensor->mutex;
+@@ -387,9 +403,16 @@
+ 	v4l2_ctrl_new_std(handler, NULL, V4L2_CID_PIXEL_RATE,
+ 		AR0234_PIXEL_RATE, AR0234_PIXEL_RATE, 1,
+ 		AR0234_PIXEL_RATE);
++	hblank = v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK,
++		AR0234_LINE_PIXELS - AR0234_WIDTH,
++		AR0234_LINE_PIXELS - AR0234_WIDTH, 1,
++		AR0234_LINE_PIXELS - AR0234_WIDTH);
++	if (hblank)
++		hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+ 	sensor->vblank = v4l2_ctrl_new_std(handler, &ar0234_ctrl_ops,
+-		V4L2_CID_VBLANK, AR0234_VTS - AR0234_HEIGHT,
+-		0xffff - AR0234_HEIGHT, 1, AR0234_VTS - AR0234_HEIGHT);
++		V4L2_CID_VBLANK, AR0234_VTS + AR0234_FLL_OVERHEAD - AR0234_HEIGHT,
++		0xffff + AR0234_FLL_OVERHEAD - AR0234_HEIGHT, 1,
++		AR0234_VTS + AR0234_FLL_OVERHEAD - AR0234_HEIGHT);
+ 	sensor->exposure = v4l2_ctrl_new_std(handler, &ar0234_ctrl_ops,
+ 		V4L2_CID_EXPOSURE, 1, AR0234_VTS - 4, 1,
+ 		AR0234_EXPOSURE_DEFAULT);
+@@ -405,6 +428,70 @@
+ 	return 0;
+ }
+ 
++static int ar0234_initialize(struct ar0234 *sensor)
++{
++	int ret, stop_ret;
++
++	ret = ar0234_write_array(sensor, ar0234_1080p60_regs);
++	stop_ret = ar0234_write_reg(sensor, AR0234_CTRL_REG, AR0234_STANDBY);
++	if (ret)
++		return ret;
++	if (stop_ret)
++		return stop_ret;
++	/* Let the final calibration frame finish before the receiver starts. */
++	usleep_range(20000, 21000);
++	sensor->initialized = true;
++	return 0;
++}
++
++static int ar0234_s_power(struct v4l2_subdev *sd, int on)
++{
++	struct ar0234 *sensor = to_ar0234(sd);
++	struct device *dev = &sensor->client->dev;
++	int ret = 0;
++
++	on = !!on;
++	mutex_lock(&sensor->mutex);
++	if (sensor->powered == on)
++		goto unlock;
++	if (on) {
++		ret = pm_runtime_resume_and_get(dev);
++		if (ret)
++			goto unlock;
++		if (init_before_stream) {
++			ret = ar0234_initialize(sensor);
++			if (ret) {
++				pm_runtime_put(dev);
++				goto unlock;
++			}
++		}
++		sensor->powered = true;
++	} else {
++		if (sensor->streaming) {
++			ret = -EBUSY;
++			goto unlock;
++		}
++		sensor->powered = false;
++		sensor->initialized = false;
++		pm_runtime_put(dev);
++	}
++unlock:
++	mutex_unlock(&sensor->mutex);
++	return ret;
++}
++
++static int ar0234_set_stream(struct ar0234 *sensor, bool on)
++{
++	u8 buf[] = { 0x30, 0x1c, on };
++	int ret;
++
++	if (!mode_select_stream)
++		return ar0234_write_reg(sensor, AR0234_CTRL_REG,
++					on ? AR0234_STREAMING : AR0234_STANDBY);
++	ret = i2c_master_send(sensor->client, buf, sizeof(buf));
++	return ret == sizeof(buf) ? 0 : (ret < 0 ? ret : -EIO);
++}
++
+ static int ar0234_s_stream(struct v4l2_subdev *sd, int on)
+ {
+ 	struct ar0234 *sensor = to_ar0234(sd);
+@@ -419,22 +506,20 @@
+ 		ret = pm_runtime_resume_and_get(dev);
+ 		if (ret)
+ 			goto unlock;
+-		ret = ar0234_write_array(sensor, ar0234_1080p60_regs);
+-		if (ret)
+-			goto stop_and_put;
+-		/* The vendor sequence briefly streams for sensor initialization. */
+-		ret = ar0234_write_reg(sensor, AR0234_CTRL_REG, AR0234_STANDBY);
+-		if (ret)
+-			goto stop_and_put;
++		if (!sensor->initialized) {
++			ret = ar0234_initialize(sensor);
++			if (ret)
++				goto stop_and_put;
++		}
+ 		/* The control handler shares sensor->mutex, which is held here. */
+ 		ret = __v4l2_ctrl_handler_setup(&sensor->ctrl_handler);
+ 		if (ret)
+ 			goto stop_and_put;
+-		ret = ar0234_write_reg(sensor, AR0234_CTRL_REG, AR0234_STREAMING);
++		ret = ar0234_set_stream(sensor, true);
+ 		if (ret)
+ 			goto stop_and_put;
+ 	} else {
+-		ret = ar0234_write_reg(sensor, AR0234_CTRL_REG, AR0234_STANDBY);
++		ret = ar0234_set_stream(sensor, false);
+ 		if (ret)
+ 			goto unlock;
+ 		pm_runtime_put(dev);
+@@ -453,8 +538,11 @@
+ static int ar0234_g_frame_interval(struct v4l2_subdev *sd,
+ 				   struct v4l2_subdev_frame_interval *fi)
+ {
+-	fi->interval.numerator = 1;
+-	fi->interval.denominator = 60;
++	struct ar0234 *sensor = to_ar0234(sd);
++
++	fi->interval.numerator = AR0234_LINE_PIXELS *
++		(AR0234_HEIGHT + READ_ONCE(sensor->vblank->val));
++	fi->interval.denominator = AR0234_PIXEL_RATE;
+ 	return 0;
+ }
+ 
+@@ -491,8 +579,9 @@
+ 	fie->code = AR0234_MBUS_CODE;
+ 	fie->width = AR0234_WIDTH;
+ 	fie->height = AR0234_HEIGHT;
+-	fie->interval.numerator = 1;
+-	fie->interval.denominator = 60;
++	fie->interval.numerator = AR0234_LINE_PIXELS *
++		(AR0234_VTS + AR0234_FLL_OVERHEAD);
++	fie->interval.denominator = AR0234_PIXEL_RATE;
+ 	return 0;
+ }
+ 
+@@ -545,8 +634,7 @@
+ 		if (!sensor->streaming)
+ 			ret = *(u32 *)arg ? -EPIPE : 0;
+ 		else
+-			ret = ar0234_write_reg(sensor, AR0234_CTRL_REG,
+-				*(u32 *)arg ? AR0234_STREAMING : AR0234_STANDBY);
++			ret = ar0234_set_stream(sensor, !!*(u32 *)arg);
+ 		mutex_unlock(&sensor->mutex);
+ 		return ret;
+ 	}
+@@ -589,6 +677,7 @@
+ #endif
+ 
+ static const struct v4l2_subdev_core_ops ar0234_core_ops = {
++	.s_power = ar0234_s_power,
+ 	.ioctl = ar0234_ioctl,
+ #ifdef CONFIG_COMPAT
+ 	.compat_ioctl32 = ar0234_compat_ioctl32,

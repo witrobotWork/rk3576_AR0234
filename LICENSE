@@ -1,0 +1,9 @@
+This repository is a mixed-source engineering archive.
+
+Licenses apply per file and per upstream component. No single license grant
+is made for the repository as a whole. Preserve all existing SPDX identifiers
+and copyright notices. See THIRD_PARTY_NOTICES.md and LICENSES/.
+
+SDK-derived IQ data and vendor materials retain their original usage and
+redistribution restrictions. Private repository access is not a substitute
+for obtaining redistribution rights.

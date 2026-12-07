@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/* Optional Ubuntu SDK image variant for DECXIN-3478V1 on CAM0. */
+
+#include "rk3576-core-v1-linux.dts"
+#include "rk3576-core-dphy0-ar0234.dtsi"

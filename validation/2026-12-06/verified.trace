@@ -1,0 +1,44 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 32/32   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+        v4l2-ctl-3505    [007] .....  1007.005233: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-0a-04-48]
+        v4l2-ctl-3505    [007] .....  1007.005806: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-00-c6]
+        v4l2-ctl-3505    [007] .....  1007.006373: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-60-00-0d]
+        v4l2-ctl-3505    [007] .....  1007.006881: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-1a-20-5c]
+          <idle>-0       [000] d.h..  1007.008508: irq_handler_entry: irq=92 name=rockchip-mipi-csi2-hw
+ xc:isp_sof_poll-3507    [004] .....  1007.078851: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-00-e9]
+          <idle>-0       [006] .Ns..  1007.087774: gpio_value: 13 set 0
+ xc:isp_sof_poll-3507    [004] .....  1007.095388: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-28]
+ xc:isp_sof_poll-3507    [004] .....  1007.112036: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-45]
+ xc:isp_sof_poll-3507    [004] .....  1007.128731: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-5f]
+ xc:isp_sof_poll-3507    [004] .....  1007.145406: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-7a]
+ xc:isp_sof_poll-3507    [004] .....  1007.162007: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-7f]
+          <idle>-0       [006] ..s..  1007.163824: gpio_value: 13 set 0
+ xc:isp_sof_poll-3507    [004] .....  1007.178683: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-98]
+ xc:isp_sof_poll-3507    [004] .....  1007.195274: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-c0]
+ xc:isp_sof_poll-3507    [004] .....  1007.211940: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-01-dd]
+ xc:isp_sof_poll-3507    [004] .....  1007.228396: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-0b]
+ xc:isp_sof_poll-3507    [004] .....  1007.245149: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-30]
+ xc:isp_sof_poll-3507    [004] .....  1007.261868: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-45]
+ xc:isp_sof_poll-3507    [004] .....  1007.278469: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-61]
+ xc:isp_sof_poll-3507    [004] .....  1007.295016: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-6e]
+ xc:isp_sof_poll-3507    [004] .....  1007.311753: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-7b]
+ xc:isp_sof_poll-3507    [004] .....  1007.328374: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-88]
+          <idle>-0       [006] ..s..  1007.335636: gpio_value: 13 set 1
+ xc:isp_sof_poll-3507    [004] .....  1007.345001: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-12-02-95]
+          <idle>-0       [006] ..s..  1007.411763: gpio_value: 13 set 0
+          <idle>-0       [006] ..s..  1008.079748: gpio_value: 13 set 0
+          <idle>-0       [006] ..s..  1008.155746: gpio_value: 13 set 0
+          <idle>-0       [006] ..s..  1008.327748: gpio_value: 13 set 1
+          <idle>-0       [006] ..s..  1008.407745: gpio_value: 13 set 0
+        v4l2-ctl-3505    [001] .....  1009.042927: i2c_write: i2c-4 #0 a=010 f=0000 l=4 [30-1a-20-58]
+          <idle>-0       [006] ..s..  1009.071739: gpio_value: 13 set 0

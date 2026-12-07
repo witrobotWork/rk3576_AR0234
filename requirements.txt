@@ -1,0 +1,2 @@
+# Python 3.8+ standard library only for runtime and archive tools.
+# runtime/ar0234_aiq.py additionally requires the board's matching librkaiq.so.

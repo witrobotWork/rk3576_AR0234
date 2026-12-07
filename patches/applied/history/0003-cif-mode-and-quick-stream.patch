@@ -1,0 +1,52 @@
+--- a/kernel-6.1/drivers/media/i2c/ar0234.c
++++ b/kernel-6.1/drivers/media/i2c/ar0234.c
+@@ -483,9 +483,14 @@
+ 				      struct v4l2_subdev_state *state,
+ 				      struct v4l2_subdev_frame_interval_enum *fie)
+ {
+-	if (fie->index || fie->code != AR0234_MBUS_CODE ||
+-	    fie->width != AR0234_WIDTH || fie->height != AR0234_HEIGHT)
++	if (fie->index || (fie->code && fie->code != AR0234_MBUS_CODE) ||
++	    (fie->width && fie->width != AR0234_WIDTH) ||
++	    (fie->height && fie->height != AR0234_HEIGHT))
+ 		return -EINVAL;
++	/* Rockchip's CIF queries mode dimensions with zero input fields. */
++	fie->code = AR0234_MBUS_CODE;
++	fie->width = AR0234_WIDTH;
++	fie->height = AR0234_HEIGHT;
+ 	fie->interval.numerator = 1;
+ 	fie->interval.denominator = 60;
+ 	return 0;
+@@ -533,6 +538,18 @@
+ {
+ 	struct ar0234 *sensor = to_ar0234(sd);
+ 	struct rkmodule_inf *inf = arg;
++	int ret;
++
++	if (cmd == RKMODULE_SET_QUICK_STREAM) {
++		mutex_lock(&sensor->mutex);
++		if (!sensor->streaming)
++			ret = *(u32 *)arg ? -EPIPE : 0;
++		else
++			ret = ar0234_write_reg(sensor, AR0234_CTRL_REG,
++				*(u32 *)arg ? AR0234_STREAMING : AR0234_STANDBY);
++		mutex_unlock(&sensor->mutex);
++		return ret;
++	}
+ 
+ 	if (cmd != RKMODULE_GET_MODULE_INFO)
+ 		return -ENOIOCTLCMD;
+@@ -550,6 +567,13 @@
+ {
+ 	struct rkmodule_inf *inf;
+ 	long ret;
++	u32 on;
++
++	if (cmd == RKMODULE_SET_QUICK_STREAM) {
++		if (copy_from_user(&on, compat_ptr(arg), sizeof(on)))
++			return -EFAULT;
++		return ar0234_ioctl(sd, cmd, &on);
++	}
+ 
+ 	if (cmd != RKMODULE_GET_MODULE_INFO)
+ 		return -ENOIOCTLCMD;
