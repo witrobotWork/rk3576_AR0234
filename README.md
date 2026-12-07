@@ -2,7 +2,7 @@
 
 RK3576 Linux 6.1 单路 AR0234 工程归档：1920×1080 RAW10 双 lane 驱动、CAM0 设备树、ISP39/AIQ 基础配置、SDK 集成补丁、启流时序排查与三次重启验证。
 
-> **状态：可采集的工程基线，尚未完成最终验收。** 2026-12-06 恢复内核 `6.1.118 #6` 后，三次重启各完成 600 帧且序号连续；每次启流仍有一次 `MIPI_CSI2 ERR2:0x30000`。没有实物色卡，白平衡为经验值，未完成 CCM/DeltaE 校准。归档日期为 2026-12-07，不能当作当天重新运行了硬件测试。
+> **状态：可采集并已验证单路MPP预览，尚未完成最终验收。** 2026-12-06 恢复内核 `6.1.118 #6` 后，三次重启各完成 600 帧且序号连续；2026-12-07 另行完成单路 MPP DMA-buf 编码与 MPEG-TS 播放验证。每次启流仍有一次 `MIPI_CSI2 ERR2:0x30000`。没有实物色卡，白平衡为经验值，未完成 CCM/DeltaE 校准。
 
 ## 实测配置与结果
 
@@ -19,6 +19,7 @@ RK3576 Linux 6.1 单路 AR0234 工程归档：1920×1080 RAW10 双 lane 驱动�
 | 稳态样本 | #8 诊断内核干净启动完成 600+600+3600 帧；之后已回退到 #6 |
 | ERR2 | 每次启流出现一次 `0x30000`，未解决；三次重启的“错误消失”验收均不通过 |
 | 色彩 | 手动 R/Gr/Gb/B=`1.2/1/1/1.5`，仅当前光照下的经验基线 |
+| MPP预览 | 单路1080p60，CPU平均17.35%，ffplay队列平均0.553KB |
 
 三次重启的机器可读结果见 [summary.json](validation/2026-12-06/reboot-validation/summary.json)，完整边界见 [验证记录](validation/2026-12-06/RESULTS.md)。
 
@@ -34,7 +35,7 @@ RK3576 Linux 6.1 单路 AR0234 工程归档：1920×1080 RAW10 双 lane 驱动�
 driver/                     最后恢复并验证的 AR0234 驱动
 device-tree/                CAM0 AR0234 dtsi 与独立板级 dts
 config/                     SDK/内核配置、经验白平衡
-runtime/                    AIQ 运行脚本和两个 systemd 服务
+runtime/                    AIQ、单路MPP预览、回退脚本及 systemd 服务
 iq/                         ISP39 未标定工程配置
 patches/applied/            SDK 完整集成补丁、历史修改 diff
 patches/experiments-reverted/ 已撤回的诊断补丁，仅供复现实验
@@ -42,7 +43,7 @@ scripts/                    增量内核构建入口
 tools/                      IQ 基线生成、FIT 重打包与归档校验
 docs/                       构建、部署、硬件、改动、ERR2、色卡说明
 reference/                  原始驱动基线与 SDK 来源提交号
-validation/2026-12-06/      重启、稳态、延时、复位和 LP 对照记录
+validation/                 2026-12-06采集验证和2026-12-07 MPP摘要
 LICENSES/                   原文件声明引用的许可证文本
 ```
 
@@ -88,6 +89,12 @@ timeout -s INT -k 2 20 v4l2-ctl -d /dev/video11 \
 
 运行文件的备份、安装路径和 AIQ 服务冲突处理见 [INSTALL.md](docs/INSTALL.md)。首次初始化约 1 秒；不要热解绑 sensor/DPHY，也不要跨 stream-off 用 `/dev/mem` 读 CSI 寄存器，已发生过 notifier 残留与总线硬锁。
 
+## 单路MPP DMA-buf预览
+
+`runtime/mpp/mpp_zero_copy.c` 将V4L2导出的 DMA-buf 直接导入 MPP，不在CPU侧读取或复制 NV12；编码输出封装为带采集时间戳 PTS/PCR 的 MPEG-TS。与原 GStreamer 管道相比，实测CPU从121.5%降至平均17.35%，ffplay队列从平均133KB降至0.553KB，编码保持60.108fps。
+
+完整数据路径、构建命令、严格阈值未全部通过的说明及四路估算边界见 [MPP DMA-buf单路预览](docs/MPP-ZERO-COPY.md)。
+
 ## 画质样例
 
 下图是同一场景的经验白平衡对照，**不是色卡标定对比**。
@@ -104,6 +111,7 @@ timeout -s INT -k 2 20 v4l2-ctl -d /dev/video11 \
 - [文件、函数及影响清单](docs/CHANGES.md)
 - [ERR2 完整排查报告](docs/ERR2-INVESTIGATION.md)
 - [三次重启和实验验证](validation/2026-12-06/RESULTS.md)
+- [MPP DMA-buf单路预览](docs/MPP-ZERO-COPY.md)
 - [镜像与录像哈希、归档范围](reference/ARTIFACTS.md)
 - [来源和许可边界](THIRD_PARTY_NOTICES.md)
 

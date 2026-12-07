@@ -11,6 +11,12 @@
 | `config/color-settings.json` | `/opt/ar0234/color-settings.json` |
 | `runtime/systemd/ar0234-readback.service` | `/etc/systemd/system/ar0234-readback.service` |
 | `runtime/systemd/ar0234-color.service` | `/etc/systemd/system/ar0234-color.service` |
+| `runtime/mpp/mpp_zero_copy.c` | `/opt/ar0234/mpp_zero_copy.c` |
+| 交叉编译生成的 `mpp_zero_copy` | `/opt/ar0234/mpp_zero_copy` |
+| `runtime/ar0234-preview.sh` | `/opt/ar0234/ar0234-preview.sh` |
+| `runtime/ar0234-mpp-fallback.sh` | `/opt/ar0234/ar0234-mpp-fallback.sh` |
+| `runtime/systemd/ar0234-mpp.service` | `/etc/systemd/system/ar0234-mpp.service` |
+| `runtime/systemd/ar0234-mpp-fallback.service` | `/etc/systemd/system/ar0234-mpp-fallback.service` |
 
 安装前在板端备份已存在的 `/opt/ar0234`、两个 systemd 单元，以及原 3A 服务 enable/active 状态。不要覆盖没有备份的 IQ 或启动配置。
 
@@ -34,6 +40,19 @@ cat /opt/ar0234/color-settings.json
 ```
 
 本次预期 active/active、Y/Y/N、WB `[1.2,1,1,1.5]`。已撤回参数 `stream_on_delay_us`、`dphy_lp_profile`、`ar0234_receiver_after_dphy` 不应存在。不要为了静默报错而修改 IRQ mask 或过滤 ERR2。
+
+## MPP预览服务
+
+先按 [MPP-ZERO-COPY.md](MPP-ZERO-COPY.md) 使用匹配的MPP头文件和库完成交叉编译，再复制二进制与上述运行文件。`ar0234-mpp.service` 默认监听 `169.254.27.40:5100`，与旧的 `ar0234-preview.service` 冲突；异常退出时 `ar0234-mpp-fallback.service` 尝试恢复旧的5000端口预览。
+
+```sh
+systemctl daemon-reload
+systemctl start ar0234-mpp.service
+systemctl is-active ar0234-mpp.service
+journalctl -u ar0234-mpp.service --no-pager
+```
+
+新服务未默认 enable。验证失败时先停止它，再运行 `/opt/ar0234/ar0234-mpp-fallback.sh`；不要在两个服务同时占用 `/dev/video11` 时继续测试。
 
 ## 回退原则
 

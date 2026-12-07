@@ -1,0 +1,9 @@
+[Unit]
+Description=Restore validated AR0234 GStreamer preview after MPP failure
+After=ar0234-mpp.service
+ConditionPathExists=/opt/ar0234/ar0234-preview.sh
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/ar0234/ar0234-mpp-fallback.sh
+TimeoutStartSec=15
