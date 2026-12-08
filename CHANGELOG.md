@@ -1,5 +1,13 @@
 # 修改记录
 
+## 2026-12-08 — ISP39 标定工具和连接验证归档
+
+- 新增 calibration/isp39：Tuner v3.5.5 Test、官方指南、噪声图、下载的 ARM64 ToolServer、固定提交的公共源码快照和离线 IQ 副本。
+- 大文件通过 Git LFS 存放；新增来源、大小、SHA-256 及版本说明。
+- 记录 IQ 加载/保存/重新加载与经 SSH 转发的 Get AIQ Version / Connect 成功结果。
+- 区分已运行的板上原有 ToolServer、未运行的 V2.3.3 下载程序、较旧的公共源码；不新增 AR0234 出图或标定通过结论。
+- 既有驱动、设备树和运行配置保持不变。
+
 ## 2026-12-07 — GitHub工程归档
 
 - 按组织参考仓库拆分driver/device-tree/config/runtime/iq/docs/validation。

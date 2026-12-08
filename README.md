@@ -104,3 +104,9 @@ timeout -s INT -k 2 20 v4l2-ctl -d /dev/video11 \
 ## 遗留事项
 
 需要 RK3576 当前 CSI host 的 ERR2 bit16/17 定义与 AR0234 模组 LP→HS 时序资料，必要时测量物理波形；旧 SoC 的 ERR_CONTROL 表只能作为线索。ISP 在线模式的 FS/FE 问题、色卡 AWB/CCM、LSC、增益曲线和长时间稳定性验收也未完成。
+
+## ISP39 标定工具归档（2026-12-08）
+
+[calibration/isp39/README.md](calibration/isp39/README.md) 记录 Tuner v3.5.5 Test、AIQ v6.0x30.4、官方指南、Linux 板端工具及离线 IQ 副本。二进制文件通过 Git LFS 存放，下载后需运行 `git lfs pull`。
+
+本次已完成 IQ 加载/保存/重新加载及经 SSH 转发的 `Get AIQ Version`、`Connect` 验证，**未完成 AR0234 实拍标定**；详细边界见 [工具验证摘要](calibration/isp39/VALIDATION.md)。

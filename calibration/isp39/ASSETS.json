@@ -1,0 +1,76 @@
+{
+  "platform": "RK3576 / ISP39",
+  "archived_on": "2026-12-08",
+  "validated_aiq_version": "v6.0x30.4",
+  "status": "offline_iq_roundtrip_and_tuner_connection_verified_not_sensor_calibrated",
+  "assets": [
+    {
+      "path": "windows/RKISP_Tuner_v3.5.5_Test.rar",
+      "size": 266233149,
+      "sha256": "6ea12f97e269a7a51e615c34377174e0223c2867000d2471cc3158f27d612a73",
+      "source": "ftp://ftp.rock-chips.com/ISP39/RKISP_Tuner_v3.5.5_Test.rar",
+      "version": "3.5.5 Test",
+      "validation": "launched; RK3576 v6.0x30.4 template; IQ load/save/reload; Get AIQ Version and Connect through SSH tunnel"
+    },
+    {
+      "path": "docs/Rockchip_IQ_Tools_Guide_ISP33_ISP35_ISP39_CN_v3.0.7.pdf",
+      "size": 43871373,
+      "sha256": "92886faf829704d04d4476cf49b21503357bc6d97ce707f9161590e19afa642a",
+      "source": "ftp://ftp.rock-chips.com/ISP39/Doc/Rockchip_IQ_Tools_Guide_ISP33_ISP35_ISP39_CN_v3.0.7.pdf"
+    },
+    {
+      "path": "docs/Rockchip_IQ_Tools_Guide_ISP33_ISP39_EN_v3.0.2.pdf",
+      "size": 19093049,
+      "sha256": "cad8c4591387febe9174ce47fee08f47a990579802a8591ba037a034366e2a28",
+      "source": "ftp://ftp.rock-chips.com/ISP39/Doc/Rockchip_IQ_Tools_Guide_ISP33_ISP39_EN_v3.0.2.pdf"
+    },
+    {
+      "path": "charts/RockChip-NoiseChart.rar",
+      "size": 22053,
+      "sha256": "8a870b6e11157e180526bf89391bcf735e7c6edf30203a0c88286d140d105b81",
+      "source": "ftp://ftp.rock-chips.com/ISP39/Doc/RockChip-NoiseChart.rar",
+      "validation": "archive listing checked; not used for calibration"
+    },
+    {
+      "path": "linux/rkaiq_tool_server-V2.3.3-aarch64",
+      "size": 401576,
+      "sha256": "e99b56b6dcde49a52012609b7a4bf62f209cf0d21fef870744a39061e3fb7c46",
+      "source": "ftp://ftp.rock-chips.com/ISP39/RK3576/Linux/rkaiq_tool_server-V2.3.3-aarch64",
+      "validation": "ELF ARM64 and dependencies inspected; NOT executed in the successful connection test"
+    },
+    {
+      "path": "linux/rkaiq_tool_server-board-20240429-aarch64",
+      "size": 513080,
+      "sha256": "84ecec494e22e49f704c94273250654e6a1c1092d48f18d196e7b66626bf55a3",
+      "source": "Existing /usr/bin/rkaiq_tool_server on the user-authorized RK3576 board",
+      "version": "startup marker 20240429_153335",
+      "validation": "Get AIQ Version and Connect succeeded with board AIQ v6.0x30.4 through SSH forwarding; capture not tested"
+    },
+    {
+      "path": "sources/khadas-camera-engine-rkaiq-88679424.tar.gz",
+      "size": 60767633,
+      "sha256": "c01e6e8044d887d1a43e180c94b4fdbfb07efdcd29c887f552c6b0c3981c6d8d",
+      "source": "https://github.com/khadas/external_camera_engine_rkaiq",
+      "branch": "khadas-edges-6.1.y-v1.1.1_20240920",
+      "commit": "88679424c1d225bcad699e84759a57108de6c8be",
+      "version": "AIQ v6.0x8.0",
+      "archive_method": "git archive --format=tar.gz --prefix=khadas-camera-engine-rkaiq-88679424/ HEAD",
+      "validation": "source reference only; not built or deployed"
+    },
+    {
+      "path": "examples/offline_test_RK3576_v6.0x30.4.json",
+      "size": 562441,
+      "sha256": "64a9d7b9b97414243603a1a4ec5f55e019c0e0f45c36bf9d3b48dbb6b369506a",
+      "source": "Saved by RKISP Tuner from its defaultIQ_RK3576_v6.0x30.4.json template",
+      "validation": "JSON parse and UI reload passed; NOT AR0234 calibration data"
+    }
+  ],
+  "tested_board_server": {
+    "path_on_board": "/usr/bin/rkaiq_tool_server",
+    "startup_marker": "20240429_153335",
+    "sha256": "84ecec494e22e49f704c94273250654e6a1c1092d48f18d196e7b66626bf55a3",
+    "included_as_binary": true,
+    "archived_path": "linux/rkaiq_tool_server-board-20240429-aarch64",
+    "reason": "Already installed board binary; upstream provenance beyond installed path not established; keep separate from downloaded V2.3.3"
+  }
+}
