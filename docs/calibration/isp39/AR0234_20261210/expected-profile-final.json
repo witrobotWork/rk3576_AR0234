@@ -1,0 +1,960 @@
+{
+  "schema_version": 2,
+  "profile_id": "RK3576_AR0234_final_20261210",
+  "source_snapshot": "online-before-persistence.json",
+  "source_snapshot_sha256": "c9ccc10d485969bd1e804a76b6a9e9dfceae7e31d70ead0cb92b6090cde9044e",
+  "iq_sha256": "ee084cba11896f8cdaa84928a1198b5eea3157ae36878fffdf3b817ac1d4c9e6",
+  "checks": [
+    {
+      "name": "ae_manual",
+      "path": "/uapi/0/ae_uapi/attr/commCtrl",
+      "keys": [
+        "sw_aeT_opt_mode"
+      ],
+      "expected": "RK_AIQ_OP_MODE_MANUAL",
+      "kind": "same"
+    },
+    {
+      "name": "ae_manual_parameters",
+      "path": "/uapi/0/ae_uapi/attr/commCtrl",
+      "keys": [
+        "meCtrl",
+        "linMe"
+      ],
+      "expected": {
+        "sw_aeT_manTime_en": 1,
+        "sw_aeT_manGain_en": 1,
+        "sw_aeT_manIspDGain_en": 1,
+        "sw_aeT_manTime_val": 0.01,
+        "sw_aeT_manGain_val": 1,
+        "sw_aeT_manIspDGain_val": 1.5
+      },
+      "kind": "same"
+    },
+    {
+      "name": "fixed_frame_rate",
+      "path": "/uapi/0/ae_uapi/attr/commCtrl",
+      "keys": [
+        "frmRate"
+      ],
+      "expected": {
+        "sw_aeT_frmRate_mode": "ae_frmRate_fix_mode",
+        "sw_aeT_frmRate_val": 60.105
+      },
+      "kind": "same"
+    },
+    {
+      "name": "antiflicker_50hz",
+      "path": "/uapi/0/ae_uapi/attr/commCtrl",
+      "keys": [
+        "antiFlicker"
+      ],
+      "expected": {
+        "sw_aeT_antiFlicker_en": 1,
+        "sw_aeT_antiFlicker_freq": "ae_antiFlicker_50hz_freq",
+        "sw_aeT_antiFlicker_mode": "ae_antiFlicker_auto_mode"
+      },
+      "kind": "same"
+    },
+    {
+      "name": "actual_time",
+      "path": "/uapi/0/ae_uapi/queryExpInfo",
+      "keys": [
+        "linExpInfo",
+        "expParam",
+        "integration_time"
+      ],
+      "expected": 0.01,
+      "kind": "near",
+      "tolerance": 0.0001
+    },
+    {
+      "name": "actual_analog_gain",
+      "path": "/uapi/0/ae_uapi/queryExpInfo",
+      "keys": [
+        "linExpInfo",
+        "expParam",
+        "analog_gain"
+      ],
+      "expected": 1,
+      "kind": "near",
+      "tolerance": 1e-05
+    },
+    {
+      "name": "actual_digital_gain",
+      "path": "/uapi/0/ae_uapi/queryExpInfo",
+      "keys": [
+        "linExpInfo",
+        "expParam",
+        "digital_gain"
+      ],
+      "expected": 1,
+      "kind": "near",
+      "tolerance": 1e-05
+    },
+    {
+      "name": "actual_isp_dgain",
+      "path": "/uapi/0/ae_uapi/queryExpInfo",
+      "keys": [
+        "linExpInfo",
+        "expParam",
+        "isp_dgain"
+      ],
+      "expected": 1.5,
+      "kind": "near",
+      "tolerance": 1e-05
+    },
+    {
+      "name": "actual_fps",
+      "path": "/uapi/0/ae_uapi/queryExpInfo",
+      "keys": [
+        "fps"
+      ],
+      "expected": 60.105,
+      "kind": "near",
+      "tolerance": 0.2
+    },
+    {
+      "name": "wb_manual",
+      "path": "/uapi/0/awb_uapi/attr/wbGainCtrl",
+      "keys": [],
+      "expected": {
+        "byPass": 0,
+        "opMode": "RK_AIQ_OP_MODE_MANUAL"
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "wb_gain_mode",
+      "path": "/uapi/0/awb_uapi/attr/wbGainCtrl",
+      "keys": [
+        "manualPara",
+        "mode"
+      ],
+      "expected": "mwb_mode_wbgain",
+      "kind": "same"
+    },
+    {
+      "name": "wb_gains",
+      "path": "/uapi/0/awb_uapi/attr/wbGainCtrl",
+      "keys": [
+        "manualPara",
+        "cfg",
+        "manual_wbgain"
+      ],
+      "expected": [
+        1.48,
+        1,
+        1,
+        1.9
+      ],
+      "kind": "same"
+    },
+    {
+      "name": "blc_attr_control",
+      "path": "/uapi/0/blc_uapi/attr",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_MANUAL",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "blc_info_control",
+      "path": "/uapi/0/blc_uapi/info",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_MANUAL",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "gamma_attr_control",
+      "path": "/uapi/0/gamma_uapi/attr",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "gamma_info_control",
+      "path": "/uapi/0/gamma_uapi/info",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "ccm_attr_control",
+      "path": "/uapi/0/ccm_uapi/attr",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_MANUAL",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "ccm_info_control",
+      "path": "/uapi/0/ccm_uapi/info",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_MANUAL",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "drc_attr_control",
+      "path": "/uapi/0/drc_uapi/attr",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "drc_info_control",
+      "path": "/uapi/0/drc_uapi/info",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "cp_attr_control",
+      "path": "/uapi/0/cp_uapi/attr",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "cp_info_control",
+      "path": "/uapi/0/cp_uapi/info",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "subset"
+    },
+    {
+      "name": "blc_manual_config",
+      "path": "/uapi/0/blc_uapi/attr",
+      "keys": [
+        "stMan"
+      ],
+      "expected": {
+        "dyn": {
+          "obcPreTnr": {
+            "hw_blcC_obR_val": 167,
+            "hw_blcC_obGr_val": 167,
+            "hw_blcC_obGb_val": 167,
+            "hw_blcC_obB_val": 167
+          },
+          "obcPostTnr": {
+            "sw_blcT_obcPostTnr_en": 1,
+            "sw_blcT_autoOB_offset": 0
+          }
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "blc_manual_actual",
+      "path": "/uapi/0/blc_uapi/info",
+      "keys": [
+        "stMan"
+      ],
+      "expected": {
+        "dyn": {
+          "obcPreTnr": {
+            "hw_blcC_obR_val": 167,
+            "hw_blcC_obGr_val": 167,
+            "hw_blcC_obGb_val": 167,
+            "hw_blcC_obB_val": 167
+          },
+          "obcPostTnr": {
+            "sw_blcT_obcPostTnr_en": 1,
+            "sw_blcT_autoOB_offset": 0
+          }
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "blc_auto50_preserved",
+      "path": "/uapi/0/blc_uapi/attr",
+      "keys": [
+        "stAuto",
+        "dyn",
+        0
+      ],
+      "expected": {
+        "obcPreTnr": {
+          "hw_blcC_obR_val": 167,
+          "hw_blcC_obGr_val": 167,
+          "hw_blcC_obGb_val": 167,
+          "hw_blcC_obB_val": 167
+        },
+        "obcPostTnr": {
+          "sw_blcT_obcPostTnr_en": 1,
+          "sw_blcT_autoOB_offset": 0
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "gamma_config_iso50",
+      "path": "/uapi/0/gamma_uapi/attr",
+      "keys": [
+        "stAuto",
+        "dyn",
+        0
+      ],
+      "expected": {
+        "iso": 50,
+        "hw_gammaT_outCurve_offset": 0,
+        "hw_gammaT_outCurve_val": [
+          0,
+          167,
+          218,
+          254,
+          284,
+          310,
+          332,
+          353,
+          371,
+          405,
+          434,
+          461,
+          485,
+          528,
+          567,
+          601,
+          633,
+          690,
+          740,
+          785,
+          827,
+          901,
+          966,
+          1025,
+          1079,
+          1176,
+          1262,
+          1339,
+          1409,
+          1536,
+          1647,
+          1748,
+          1840,
+          2005,
+          2150,
+          2282,
+          2402,
+          2617,
+          2808,
+          2979,
+          3136,
+          3282,
+          3417,
+          3545,
+          3666,
+          3780,
+          3889,
+          3994,
+          4095
+        ]
+      },
+      "kind": "same"
+    },
+    {
+      "name": "gamma_actual_interpolated",
+      "path": "/uapi/0/gamma_uapi/info",
+      "keys": [
+        "stMan",
+        "dyn"
+      ],
+      "expected": {
+        "hw_gammaT_outCurve_offset": 0,
+        "hw_gammaT_outCurve_val": [
+          0,
+          157,
+          207,
+          242,
+          271,
+          296,
+          317,
+          337,
+          355,
+          388,
+          416,
+          442,
+          466,
+          508,
+          546,
+          579,
+          610,
+          666,
+          715,
+          759,
+          800,
+          873,
+          937,
+          995,
+          1049,
+          1145,
+          1230,
+          1306,
+          1376,
+          1502,
+          1613,
+          1714,
+          1806,
+          1972,
+          2119,
+          2253,
+          2375,
+          2595,
+          2790,
+          2965,
+          3126,
+          3274,
+          3412,
+          3541,
+          3663,
+          3778,
+          3887,
+          3993,
+          4095
+        ]
+      },
+      "kind": "same"
+    },
+    {
+      "name": "ccm_manual_config",
+      "path": "/uapi/0/ccm_uapi/attr",
+      "keys": [
+        "stMan"
+      ],
+      "expected": {
+        "sta": {
+          "hw_ccmCfg_rgb2y_coeff": [
+            38,
+            75,
+            15
+          ]
+        },
+        "dyn": {
+          "ccmAlpha_yFac": {
+            "hw_ccmT_facMax_minThred": 8,
+            "hw_ccmT_facMax_maxThred": 8,
+            "hw_ccmT_loY2Alpha_fac0": [
+              0,
+              64,
+              128,
+              192,
+              256,
+              320,
+              384,
+              448,
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024,
+              0
+            ],
+            "hw_ccmT_hiY2Alpha_fac0": [
+              0,
+              64,
+              128,
+              192,
+              256,
+              320,
+              384,
+              448,
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024,
+              0
+            ]
+          },
+          "ccmAlpha_satFac": {
+            "hw_ccmT_satIdx_maxLimit": 51,
+            "hw_ccmT_facMax_thred": 240,
+            "hw_ccmT_satIdx_scale": 5,
+            "hw_ccmT_sat2Alpha_fac1": [
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024
+            ]
+          },
+          "enhance": {
+            "hw_ccmT_enhance_en": 0,
+            "hw_ccmT_enhanceRat_maxLimit": 1
+          },
+          "ccMatrix": {
+            "hw_ccmC_matrix_coeff": [
+              1.245,
+              -0.205,
+              -0.04,
+              -0.105,
+              1.145,
+              -0.04,
+              -0.105,
+              -0.205,
+              1.31
+            ],
+            "hw_ccmC_matrix_offset": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "ccm_manual_actual",
+      "path": "/uapi/0/ccm_uapi/info",
+      "keys": [
+        "stMan"
+      ],
+      "expected": {
+        "sta": {
+          "hw_ccmCfg_rgb2y_coeff": [
+            38,
+            75,
+            15
+          ]
+        },
+        "dyn": {
+          "ccmAlpha_yFac": {
+            "hw_ccmT_facMax_minThred": 8,
+            "hw_ccmT_facMax_maxThred": 8,
+            "hw_ccmT_loY2Alpha_fac0": [
+              0,
+              64,
+              128,
+              192,
+              256,
+              320,
+              384,
+              448,
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024,
+              0
+            ],
+            "hw_ccmT_hiY2Alpha_fac0": [
+              0,
+              64,
+              128,
+              192,
+              256,
+              320,
+              384,
+              448,
+              512,
+              576,
+              640,
+              704,
+              768,
+              832,
+              896,
+              960,
+              1024,
+              0
+            ]
+          },
+          "ccmAlpha_satFac": {
+            "hw_ccmT_satIdx_maxLimit": 51,
+            "hw_ccmT_facMax_thred": 240,
+            "hw_ccmT_satIdx_scale": 5,
+            "hw_ccmT_sat2Alpha_fac1": [
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024,
+              1024
+            ]
+          },
+          "enhance": {
+            "hw_ccmT_enhance_en": 0,
+            "hw_ccmT_enhanceRat_maxLimit": 1
+          },
+          "ccMatrix": {
+            "hw_ccmC_matrix_coeff": [
+              1.245,
+              -0.205,
+              -0.04,
+              -0.105,
+              1.145,
+              -0.04,
+              -0.105,
+              -0.205,
+              1.31
+            ],
+            "hw_ccmC_matrix_offset": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "drc_config_iso50",
+      "path": "/uapi/0/drc_uapi/attr",
+      "keys": [
+        "stAuto",
+        "dyn",
+        0
+      ],
+      "expected": {
+        "preProc": {
+          "sw_drcT_toneCurve_mode": "drc_cfgCurveCtrlCoeff_mode",
+          "hw_drcT_toneCurveIdx_scale": 16,
+          "hw_drcT_luma2ToneGain_val": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "toneCurveCtrl": {
+            "sw_drcT_toneCurveK_coeff": 0.1,
+            "sw_drcT_toneGain_maxLimit": 2.2
+          },
+          "hw_drcT_lpfSoftThd_thred": 0
+        },
+        "bifilt_guideDiff": {
+          "hw_drcT_guideDiffLmt_en": 0,
+          "hw_drcT_guideLuma_maxLimit": 4,
+          "hw_drcT_guideDiff_minLimit": 0.5,
+          "hw_drcT_maxLutIdx_scale": 2,
+          "sw_drcT_gdDiffMaxLut_mode": "drc_cfgCurveDirect_mode",
+          "hw_drcT_gdLuma2DiffMax_lut": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "gdDiffMaxCurveCtrl": {
+            "sw_drcT_maxLutCreate_minLimit": 0.1,
+            "sw_drcT_maxLutCreate_maxLimit": 1,
+            "sw_drcT_maxLutCreate_slope": 10,
+            "sw_drcT_maxLutCreate_offset": 0.35
+          }
+        },
+        "bifilt_filter": {
+          "hw_drcT_loRgeSgm_val": 1,
+          "hw_drcT_midRgeSgm_val": 1,
+          "hw_drcT_rgeWgt_negOff": 0,
+          "hw_drcT_midWgt_alpha": 0,
+          "hw_drcT_centerPixel_wgt": 6,
+          "hw_drcT_bifiltOut_alpha": 0,
+          "hw_drcT_softThd_en": 0,
+          "hw_drcT_softThd_thred": 0
+        },
+        "drcProc": {
+          "hw_drcT_hfDarkRegion_strg": 0,
+          "hw_drcT_locDetail_strg": 0.1,
+          "sw_drcT_drcCurve_mode": "adrc_vendorDefault_mode",
+          "hw_drcT_drcCurveIdx_scale": 0,
+          "hw_drcT_hdr2Sdr_curve": [
+            0,
+            71,
+            139,
+            203,
+            263,
+            320,
+            374,
+            426,
+            475,
+            566,
+            649,
+            724,
+            794,
+            858,
+            918,
+            972,
+            1024
+          ],
+          "sw_drcT_drcCurve_auto": {
+            "sw_drcT_wp_val": 0.95,
+            "sw_drcT_anchorPoint_x1": 0.05,
+            "sw_drcT_anchorPoint_x2": 0.5,
+            "sw_drcT_anchorPoint_x3": 0.8,
+            "sw_drcT_anchorPoint_y1": 0.05,
+            "sw_drcT_anchorPoint_y2": 0.2,
+            "sw_drcT_anchorPoint_y3": 0.8,
+            "sw_drcT_iirFrm_maxLimit": 16
+          },
+          "sw_drcT_drcStrgLut_mode": "drc_usrConfig_mode",
+          "hw_drcT_drcStrgLutLuma_scale": 0.25,
+          "hw_drcT_luma2DrcStrg_val": [
+            0,
+            0.001,
+            0.01,
+            0.037,
+            0.094,
+            0.186,
+            0.308,
+            0.377,
+            0.449,
+            0.521,
+            0.591,
+            0.722,
+            0.83,
+            0.91,
+            0.961,
+            0.988,
+            1
+          ],
+          "sw_drcT_drcGainLimit_mode": "drc_drcGainLmt_auto_mode",
+          "hw_drcT_drcGain_minLimit": 1
+        }
+      },
+      "kind": "same"
+    },
+    {
+      "name": "drc_actual_tone",
+      "path": "/uapi/0/drc_uapi/info",
+      "keys": [
+        "stMan",
+        "dyn",
+        "preProc",
+        "toneCurveCtrl"
+      ],
+      "expected": {
+        "sw_drcT_toneCurveK_coeff": 0.05,
+        "sw_drcT_toneGain_maxLimit": 2.1
+      },
+      "kind": "same"
+    },
+    {
+      "name": "drc_actual_local_detail",
+      "path": "/uapi/0/drc_uapi/info",
+      "keys": [
+        "stMan",
+        "dyn",
+        "drcProc",
+        "hw_drcT_locDetail_strg"
+      ],
+      "expected": 0.05,
+      "kind": "same"
+    },
+    {
+      "name": "cp_auto_static_config",
+      "path": "/uapi/0/cp_uapi/attr",
+      "keys": [
+        "stAuto",
+        "sta"
+      ],
+      "expected": {
+        "brightness": 128,
+        "contrast": 128,
+        "saturation": 140,
+        "hue": 128
+      },
+      "kind": "same"
+    },
+    {
+      "name": "cp_manual_slot_preserved",
+      "path": "/uapi/0/cp_uapi/attr",
+      "keys": [
+        "stMan",
+        "sta"
+      ],
+      "expected": {
+        "brightness": 128,
+        "contrast": 128,
+        "saturation": 128,
+        "hue": 128
+      },
+      "kind": "same"
+    },
+    {
+      "name": "cp_actual_static",
+      "path": "/uapi/0/cp_uapi/info",
+      "keys": [
+        "stMan",
+        "sta"
+      ],
+      "expected": {
+        "brightness": 128,
+        "contrast": 128,
+        "saturation": 140,
+        "hue": 128
+      },
+      "kind": "same"
+    },
+    {
+      "name": "lsc_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 0,
+        "bypass": 1
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_LSC_PARAM"
+    },
+    {
+      "name": "lut3d_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 0,
+        "bypass": 1
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_LUT3D_PARAM"
+    },
+    {
+      "name": "btnr_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_TNR_PARAM"
+    },
+    {
+      "name": "ynr_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_YNR_PARAM"
+    },
+    {
+      "name": "cnr_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_UVNR_PARAM"
+    },
+    {
+      "name": "sharp_state_preserved",
+      "path": "/uapi/0/module_ctl_uapi/module_ctl",
+      "keys": [],
+      "expected": {
+        "opMode": "RK_AIQ_OP_MODE_AUTO",
+        "en": 1,
+        "bypass": 0
+      },
+      "kind": "module",
+      "module": "RESULT_TYPE_SHARPEN_PARAM"
+    }
+  ]
+}
